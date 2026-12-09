@@ -16,6 +16,18 @@ GramSakhi helps residents and field teams find village infrastructure, report a 
 
 The pilot covers Sadahalli, Pujanahalli, Kannamangala, Kempathimmanahalli, Doddappanahalli, Kannamangala Palya, Yerthiganahalli and Uganavadi. Each source has its own coverage and observation date. Government records are credited individually. GramSakhi is independent and does not dispatch complaints to government departments.
 
+## Tech Stack
+
+| Layer | Technologies | Use in GramSakhi |
+| --- | --- | --- |
+| Frontend | HTML, CSS, vanilla JavaScript and ES modules | Village explorer, asset passports, reporting forms and bilingual guided chat. |
+| GIS | OpenStreetMap, GeoJSON, satellite imagery and sampled terrain elevation | Locate assets, explore aerial views and display terrain. |
+| GeoSnap | Browser MediaDevices and Geolocation APIs, EXIF parsing | Capture photos, record device coordinates and read available upload metadata. |
+| Backend and access | JavaScript on Cloudflare Workers, Sites sign-in | Serve the API and enforce village-scoped roles for reporting and independent verification. |
+| Database and media | Cloudflare D1 (SQLite), SQL migrations and Cloudflare R2 | Store tickets and audit history in D1 and private evidence photos in R2. |
+| Ask Sakhi | Local JavaScript question matcher and village map records | Answer supported English and Kannada questions without a hosted language model. |
+| Build and data preparation | Node.js 24, Python and GDAL | Build the site, run regression checks and prepare geographic datasets. |
+
 ## Run locally
 
 Use Node.js 24 for the build and checks. The tracked browser modules and vendored libraries work without an npm install. From the repository root, run:
