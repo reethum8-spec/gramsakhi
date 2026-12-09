@@ -2,7 +2,9 @@
 
 **Every Village. Every Asset.**
 
-![Relative locations of all eight GramSakhi villages](docs/images/village-overview.svg)
+![Fields and village rooftops near Nandi Hills in Karnataka](frontend/images/nandi-village.webp)
+
+*Village near Nandi Hills, Karnataka. [Photograph by Dhruv Anandath](https://commons.wikimedia.org/wiki/File:Bird%27s_Eye_From_Nandi_Hills.jpg), cropped · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
 
 GramSakhi helps residents and field teams find village infrastructure, report a problem and follow the evidence through to an independently checked repair. The private pilot covers eight villages in Devanahalli taluk, Karnataka. A mapped road establishes where a road is recorded. A dated field inspection establishes what a verifier observed there.
 
@@ -17,10 +19,6 @@ GramSakhi helps residents and field teams find village infrastructure, report a 
 | Insights | Inspect available inventory and verification coverage with the selected village in context. Missing records are gaps in the catalogue. |
 
 The pilot covers Sadahalli, Pujanahalli, Kannamangala, Kempathimmanahalli, Doddappanahalli, Kannamangala Palya, Yerthiganahalli and Uganavadi. Each source has its own coverage and observation date. Government records are credited individually. GramSakhi is independent and does not dispatch complaints to government departments.
-
-![Mapped geometry of Poojenahalli Road](docs/images/pujanahalli-road.svg)
-
-[Road geometry © OpenStreetMap contributors](https://www.openstreetmap.org/way/36993366)
 
 ## Tech Stack
 
