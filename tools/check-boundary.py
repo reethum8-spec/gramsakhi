@@ -33,8 +33,8 @@ wgs84.ImportFromEPSG(4326)
 wgs84.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
 project = osr.CoordinateTransformation(wgs84, layer.GetSpatialRef())
 
-records = json.loads((ROOT / "dist/data/sadahalli-facilities.geojson").read_text())["features"]
-pilot_js = (ROOT / "dist/pilot.js").read_text()
+records = json.loads((ROOT / "frontend/data/sadahalli-facilities.geojson").read_text())["features"]
+pilot_js = (ROOT / "frontend/sadahalli-records.mjs").read_text()
 for osm_id in ("2470878246", "2470898534"):
     match = re.search(r'id: "' + osm_id + r'"[\s\S]*?lat: ([\d.]+), lon: ([\d.]+)', pilot_js)
     assert match, f"Missing mapped transport node {osm_id}"
@@ -42,7 +42,7 @@ for osm_id in ("2470878246", "2470898534"):
         "type": "Point", "coordinates": [float(match[2]), float(match[1])],
     }})
 
-records.extend(json.loads((ROOT / "dist/data/sadahalli-road-candidates.geojson").read_text())["features"])
+records.extend(json.loads((ROOT / "frontend/data/sadahalli-road-candidates.geojson").read_text())["features"])
 
 comparisons = {}
 for record in records:

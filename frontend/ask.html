@@ -14,15 +14,16 @@
     <section id="welcome">
 
       <h1 id="welcome-title">What would you like to know?</h1>
-      <div id="starters"></div>
+      <label for="village" id="village-label"></label><select id="village"></select>
+      <div id="starters"></div><details><summary id="bank-label"></summary><div id="bank"></div></details>
     </section>
     <div id="conversation" role="log" aria-live="polite"></div>
     <form id="chat"><label for="question" id="prompt"></label>
       <div class="composer"><textarea id="question" maxlength="2000" rows="2" required></textarea><button id="send"></button></div>
-      <label id="hosted-label" hidden><input type="checkbox" id="hosted"> Use OpenAI for general questions · sends your last five questions and selected village</label><small id="mode" role="status"></small><small id="thinking" role="status"></small>
+      <small id="mode" role="status"></small><small id="thinking" role="status"></small>
     </form>
     <details id="follow-up" hidden><summary id="actions-label"></summary>
-      <label for="village" id="village-label"></label><select id="village"></select>
+
       <div class="ask-actions"><button type="button" id="draft"></button><a id="track"></a></div><p id="notice" role="status"></p>
     </details>
   </div>

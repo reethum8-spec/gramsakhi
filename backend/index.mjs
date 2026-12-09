@@ -351,6 +351,25 @@ async function updateRole(db, user, body) {
   return reply({ role, villages: JSON.parse(villageScope) });
 }
 
+function hostedProvider(env) {
+  if (env.ENABLE_HOSTED_CHAT !== "true") return null;
+  if (env.NVIDIA_NEMO) {
+    return {name:"NVIDIA", url:"https://integrate.api.nvidia.com/v1/chat/completions",
+      key:env.NVIDIA_NEMO, model:"mistralai/mistral-nemotron"};
+  }
+  if (env.GEMINI_LLM_KEY) {
+    return {name:"Gemini", url:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      key:env.GEMINI_LLM_KEY, model:"gemini-3.1-flash-lite"};
+  }
+  if (env.EMERGENT_LLM_KEY) {
+    let url;
+    try { url = new URL(env.EMERGENT_BASE_URL); } catch { return null; }
+    if (!env.EMERGENT_MODEL || url.protocol !== "https:" || url.username || url.password || url.search || url.hash) return null;
+    return {name:"Emergent", url:url.href.replace(/\/+$/, "") + "/chat/completions", key:env.EMERGENT_LLM_KEY, model:env.EMERGENT_MODEL};
+  }
+  return env.OPENAI_API_KEY ? {name:"OpenAI",url:"https://api.openai.com/v1/responses",key:env.OPENAI_API_KEY,model:"gpt-4.1-mini"} : null;
+}
+
 async function api(request, env, url) {
   if (url.pathname === "/api/assisted-tracking") {
     if (request.method !== "POST") return fail(405, "denied");
@@ -373,7 +392,7 @@ async function api(request, env, url) {
   const user = { id, role, villages: membership ? JSON.parse(membership.village_scope) : [] };
   const path = url.pathname;
   if (request.method === "GET") {
-    if(path==="/api/ask/config") return reply({available:Boolean(env.OPENAI_API_KEY)});
+    if(path==="/api/ask/config") { const provider=hostedProvider(env); return reply({available:Boolean(provider), provider:provider?.name}); }
     const imagePath=path.match(/^\/api\/tickets\/([^/]+)\/photos\/(\d+)$/);
     if(imagePath) {
       const media=await db.prepare(`SELECT photo,digest FROM evidence JOIN tickets ON tickets.id=evidence.ticket_id
@@ -419,6 +438,19 @@ async function api(request, env, url) {
       const { results } = await db.prepare("SELECT user_id, role, village_scope FROM workflow_roles WHERE role <> 'reporter' ORDER BY user_id LIMIT 100").all();
       return reply({ memberships: results.map(row => ({ id: row.user_id, role: row.role, villages: JSON.parse(row.village_scope) })) });
     }
+    if (path === "/api/village-condition") {
+      const village=url.searchParams.get("village");
+      const category=url.searchParams.get("category");
+      if(!villages.has(village) || (category && !categories.includes(category))) return fail(400,"invalidReport");
+      // A verifier can reject a repair. A reporter can also reopen a ticket via dispute.
+      const finding=await db.prepare(`SELECT t.landmark, e.note, e.occurred_at
+        FROM tickets t JOIN ticket_events e ON e.ticket_id=t.id AND e.revision=t.revision
+        WHERE t.village=? AND (? IS NULL OR t.category=?) AND t.kind='issue'
+        AND t.status='reopened' AND e.status='reopened' AND e.actor_id<>t.reporter_id
+        AND ${ticketVisible("t")} ORDER BY e.occurred_at DESC,t.id LIMIT 1`)
+        .bind(village,category,category,...visibilityBindings(user)).first();
+      return reply({finding});
+    }
     if (path === "/api/map-issue-status") {
       const village = url.searchParams.get("village");
       if (!villages.has(village)) return fail(400, "invalidReport");
@@ -460,20 +492,27 @@ async function api(request, env, url) {
   const body = await readBody(request);
   if (!body) return fail(400, "invalidReport");
   if (path === "/api/ask") {
-    if (!env.OPENAI_API_KEY) return fail(503,"unavailable");
+    const provider=hostedProvider(env);
+    if (!provider) return fail(503,"unavailable");
     if (!Array.isArray(body.questions) || !body.questions.length || body.questions.length>5 ||
       !body.questions.every(q=>clean(q,1,2000)) || !["en","kn"].includes(body.language) ||
       (body.village!=="" && !villages.has(body.village))) return fail(400,"invalidReport");
-    const upstream = await fetch("https://api.openai.com/v1/responses", {
-      method:"POST", headers:{Authorization:"Bearer "+env.OPENAI_API_KEY,"Content-Type":"application/json"},
-      signal:AbortSignal.timeout(25000),
-      body:JSON.stringify({model:"gpt-4.1-mini",store:false,max_output_tokens:450,
-        instructions:"You are Sakhi, a rural infrastructure guide. Reply in "+(body.language==="kn"?"Kannada":"English")+". Selected village: "+(body.village||"unspecified")+". Answer the latest question using earlier questions for context. You cannot inspect official records, tickets or verify village conditions. Never invent local facts or imply an action has been taken.",
-        input:body.questions.map(content=>({role:"user",content}))})
-    });
-    if (!upstream.ok) return fail(503,"unavailable");
+    const instructions="You are Sakhi, a rural infrastructure guide. Reply in "+(body.language==="kn"?"Kannada":"English")+". Selected village: "+(body.village||"unspecified")+". Answer the latest question using earlier questions for context. You cannot inspect official records, tickets or verify village conditions. Never invent local facts or imply an action has been taken.";
+    const input=body.questions.map(content=>({role:"user",content}));
+    const usesChatCompletions=provider.name!=="OpenAI";
+    const payload=usesChatCompletions
+      ? {model:provider.model,messages:[{role:"system",content:instructions},...input],max_tokens:450}
+      : {model:provider.model,instructions,input,store:false,max_output_tokens:450};
+    const upstream=await fetch(provider.url,{method:"POST",redirect:"manual",signal:AbortSignal.timeout(25000),
+      headers:{Authorization:"Bearer "+provider.key,"Content-Type":"application/json"},body:JSON.stringify(payload)}).catch(()=>null);
+    if (!upstream?.ok) {
+      const status=upstream?.status || 0;
+      console.error("Hosted AI request failed",provider.name,status);
+      return reply({error:"providerUnavailable",providerStatus:status},503);
+    }
     const result=await upstream.json();
-    const answer=result.output?.flatMap(item=>item.content??[]).filter(item=>item.type==="output_text").map(item=>item.text).join("\n").trim();
+    const answer=usesChatCompletions ? result.choices?.[0]?.message?.content :
+      result.output?.flatMap(item=>item.content??[]).filter(item=>item.type==="output_text").map(item=>item.text).join("\n").trim();
     return answer ? reply({answer}) : fail(503,"unavailable");
   }
   if (path === "/api/tickets") return createTicket(db, user, body, env.ASSETS, url,env.EVIDENCE);

@@ -11,7 +11,7 @@ GramSakhi helps residents and field teams find village infrastructure, report a 
 | Home and Explore | Choose a village, switch map layers, filter infrastructure categories and open asset passports with coordinates and source references. |
 | Report and GeoSnap | Describe an issue, suggest an unmapped asset or correct a record. Attach a camera or gallery photo, review its location and submit for tracking. |
 | Track | Follow acknowledgements, repair claims, independent inspections, disputes and reopened cases. Assisted reports can use a private tracking code. |
-| Ask GramSakhi | Ask questions in English or Kannada. Village queries use recent reports visible to the signed-in account. Guided replies and optional AI modes have different capabilities. |
+| Ask GramSakhi | Ask questions in English or Kannada. Village questions use the source-linked map inventory and bilingual guided replies. |
 | Insights | Inspect available inventory and verification coverage with the selected village in context. Missing records are gaps in the catalogue. |
 
 The pilot covers Sadahalli, Pujanahalli, Kannamangala, Kempathimmanahalli, Doddappanahalli, Kannamangala Palya, Yerthiganahalli and Uganavadi. Each source has its own coverage and observation date. Government records are credited individually. GramSakhi is independent and does not dispatch complaints to government departments.
@@ -31,13 +31,13 @@ Open <http://localhost:8000/> for the frontend. The static server serves the map
 
 | Path | Responsibility |
 | --- | --- |
-| [dist/](dist/) | Editable HTML, CSS and JavaScript for the map, reports, tracking, terrain and chat. Edit these files directly. |
-| [dist/data/](dist/data/) | Dated asset extracts, source and validation registers, and sampled elevation data. |
-| [dist/vendor/](dist/vendor/) | Vendored browser dependencies and accompanying notices. |
-| [worker/index.mjs](worker/index.mjs) | Authenticated API, village-scoped roles, workflow transitions, private evidence and optional hosted chat. |
+| [frontend/](frontend/) | Editable HTML, CSS and JavaScript for the map, reports, tracking, terrain and chat. Edit these files directly. |
+| [frontend/data/](frontend/data/) | Dated asset extracts, source and validation registers, and sampled elevation data. |
+| [frontend/vendor/](frontend/vendor/) | Vendored browser dependencies and accompanying notices. |
+| [backend/index.mjs](backend/index.mjs) | Authenticated API, village-scoped roles, workflow transitions, private evidence and optional hosted chat. |
 | [drizzle/](drizzle/) | Ordered SQL migrations for the D1 database. Add a migration when changing persisted records. |
 | [tools/](tools/) | Build, regression checks and geographic data preparation. |
-| [.openai/hosting.json](.openai/hosting.json) | Existing private Sites deployment configuration. |
+| [hosting/hosting.json](hosting/hosting.json) | Existing private Sites deployment configuration. |
 
 The build stages browser assets in `dist/client/` and the Cloudflare Worker in `dist/server/`. Both are generated directories.
 
@@ -56,7 +56,7 @@ A handler can acknowledge a ticket and submit a completion claim. A different au
 
 ## AI, accessibility and offline behaviour
 
-Ask GramSakhi can answer supported queries using app records and bilingual guided replies. Compatible browsers can run a local language model. When a hosted API key is configured, users can opt in to share their last five questions and selected village with OpenAI. Photo analysis uses a separate browser capability and requires a compatible image model. Device support also affects voice input, camera access and GPS accuracy.
+Ask Sakhi uses a local question matcher and village map records. Guided chat needs no model key. Device support affects camera access, voice input and GPS accuracy.
 
 The opted-in offline queue supports capture from an already-open reporting page and retries on reconnection. Test camera, GPS and Kannada voice input on physical devices before relying on them in the field.
 
@@ -77,4 +77,4 @@ The reporting suite covers permissions, village scope, duplicate submissions, ev
 
 Asset records retain source identifiers and provenance. Keep the OpenStreetMap attribution, imagery credits and third-party licence notices with the material they cover. Some official boundaries are checked locally under source-specific reuse terms. The underlying restricted archives are outside this repository.
 
-See the [data preparation and verification notes](tools/README.md) and [Sadahalli validation register](dist/data/sadahalli-validation.json) for evidence, reproducibility steps and outstanding field checks.
+See the [data preparation and verification notes](tools/README.md) and [Sadahalli validation register](frontend/data/sadahalli-validation.json) for evidence, reproducibility steps and outstanding field checks.

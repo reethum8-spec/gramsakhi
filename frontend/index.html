@@ -210,6 +210,17 @@
                 <li class="pin-open">Open issue</li>
               </ul>
               <p id="map-filter-status" class="map-filter-status" role="status"></p>
+              <section id="field-photos" class="atlas-panel" hidden aria-labelledby="field-photo-title">
+                <h3 id="field-photo-title">Field photographs</h3>
+                <div id="field-gallery"></div>
+                <details><summary>Preview a marked photo</summary>
+                  <p>Select a field photo, then tap two opposite corners of the visible problem. This preview stays on your device.</p>
+                  <input id="field-file" type="file" accept="image/*" aria-label="Select a field photo">
+                  <div id="field-editor"></div>
+                  <label>What is visible? <input id="field-caption" maxlength="240" placeholder="Describe the marked area"></label>
+                  <p id="field-message" role="status"></p>
+                </details>
+              </section>
               <details class="atlas-detail" id="atlas-detail"><summary>Inspect detailed satellite imagery</summary>
                 <label for="atlas-target">Location</label> <select id="atlas-target"></select>
                 <a id="atlas-external" target="_blank" rel="noopener noreferrer">Open in ArcGIS</a>

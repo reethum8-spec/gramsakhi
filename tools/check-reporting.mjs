@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import worker from "../worker/index.mjs";
+import worker from "../backend/index.mjs";
 
 const sqlite = new DatabaseSync(":memory:");
 for (const migration of ["0000_reporting", "0001_ticket_village","0002_evidence","0003_village_scope","0004_private_tracking_and_register"]) {
@@ -48,7 +48,7 @@ const env = {
   },
   GRAMSAKHI_ADMIN_EMAIL: "owner@example.test",
   ASSETS: { fetch: request => new Response(new URL(request.url ?? request).pathname === "/data/nearby-village-assets.json"
-    ? readFileSync(new URL("../dist/data/nearby-village-assets.json", import.meta.url)) : "asset") },
+    ? readFileSync(new URL("../frontend/data/nearby-village-assets.json", import.meta.url)) : "asset") },
 };
 
 const account = {

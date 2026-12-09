@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
-const base = new URL('../dist/data/', import.meta.url);
+const base = new URL('../frontend/data/', import.meta.url);
 const validation = await readJson(new URL('sadahalli-validation.json', base));
 const features = await readJson(new URL('sadahalli-facilities.geojson', base));
 

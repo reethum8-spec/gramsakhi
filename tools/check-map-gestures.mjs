@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const code = readFileSync(new URL("../dist/map-gestures.js", import.meta.url), "utf8");
+const code = readFileSync(new URL("../frontend/map-gestures.js", import.meta.url), "utf8");
 const bind = vm.runInNewContext(code + "\nbindMapGestures");
 const listeners = new Map();
 const captured = new Set();

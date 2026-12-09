@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { readPhotoExif, parseJpegExif } from "../dist/vendor/photo-exif.mjs";
-import { assetQrMatrix,assetQrSvg } from "../dist/vendor/asset-qr.mjs";
+import { readPhotoExif, parseJpegExif } from "../frontend/vendor/photo-exif.mjs";
+import { assetQrMatrix,assetQrSvg } from "../frontend/vendor/asset-qr.mjs";
 const url = "https://gramsakhi-ps76.graciouspixie32.chatgpt.site/?asset=way%2F36993171#kannamangala";
 const qr = assetQrMatrix(url);
 assert(qr.length > 20 && qr.length % 4 === 1);

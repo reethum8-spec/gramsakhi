@@ -240,7 +240,7 @@ def main():
             for category, refs in categories.items() for ref in refs
         ]
         output["villages"][village] = {"censusCode": code, "records": records + document_records(village)}
-    target = Path(__file__).resolve().parents[1] / "dist/data/nearby-village-assets.json"
+    target = Path(__file__).resolve().parents[1] / "frontend/data/nearby-village-assets.json"
     target.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")
 
 

@@ -123,3 +123,10 @@
   #view-sadahalli:has(#pilot-map-stage[data-view="aerial"]) .pilot-grid { grid-template-columns: minmax(0, 1fr); }
   #view-sadahalli #pilot-map-stage[data-view="aerial"] { height: auto; aspect-ratio: 16 / 9; }
 }
+
+#field-photos{margin-block:1rem;padding:1rem}
+#field-photos details{margin-top:.75rem}
+#field-photos figure{margin:1rem 0}
+.field-frame{position:relative;width:fit-content;max-width:100%;cursor:crosshair}
+.field-frame img{display:block;max-width:100%;max-height:65vh}
+.field-box{position:absolute;border:3px solid #df2020;box-shadow:0 0 0 1px white;box-sizing:border-box;pointer-events:none}

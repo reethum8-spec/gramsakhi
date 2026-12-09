@@ -12,10 +12,10 @@ class E {
  getBoundingClientRect(){return {left:0,top:0};}
 }
 const ids=new Map(),el=id=>{if(!ids.has(id))ids.set(id,new E(id));return ids.get(id)};
-const w={window:{devicePixelRatio:2},URLSearchParams,location:{search:'?village=pujanahalli'},document:{getElementById:el,createElement:k=>new E(k),querySelectorAll:()=>[]},Option:class{constructor(s,v){this.text=s;this.value=v;}}, ResizeObserver:class{observe(){}},requestAnimationFrame:cb=>{queued=cb;},fetch:async()=>({ok:true,json:()=>JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../dist/data/terrain.json')))})};
+const w={window:{devicePixelRatio:2},URLSearchParams,location:{search:'?village=pujanahalli'},document:{getElementById:el,createElement:k=>new E(k),querySelectorAll:()=>[]},Option:class{constructor(s,v){this.text=s;this.value=v;}}, ResizeObserver:class{observe(){}},requestAnimationFrame:cb=>{queued=cb;},fetch:async()=>({ok:true,json:()=>JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../frontend/data/terrain.json')))})};
 vm.createContext(w);
-vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../dist/villages.js'),'utf8'),w);
-vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../dist/terrain.js'),'utf8'),w);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../frontend/villages.js'),'utf8'),w);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../frontend/terrain.js'),'utf8'),w);
 setImmediate(()=>{
  const flush=()=>{assert(queued);const cb=queued;queued=null;cb();};
  flush();assert.equal(el('loading').hidden,true);assert.equal(el('place').value,'pujanahalli');assert.equal(el('place').options.length,8);assert(draws>5000);assert.equal(pins,8);

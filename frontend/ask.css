@@ -20,3 +20,8 @@
 #conversation .assistant p{padding:0;background:transparent;border:none}#conversation .user{border-radius:1rem 1rem .25rem 1rem;padding:.7rem 1rem;background:#e1ecdf}#conversation .user p{background:transparent;border:none;padding:0}
 .composer textarea:focus-visible{outline:0;box-shadow:none}.ask-page #chat textarea{border:0;background:transparent}
 @media(max-width:600px){.turn{gap:.55rem}.turn .sakhi-face{width:2.15rem;height:2.15rem}}
+
+#bank {display:grid;gap:.5rem;margin:.8rem 0}
+#bank details {padding:.5rem;border-bottom:1px solid #cddbcc}
+#welcome summary {cursor:pointer;padding:.45rem 0}
+#bank button {display:block;text-align:start;margin:.35rem 0;padding:.55rem .8rem;color:inherit;background:#fff;border:1px solid #cddbcc;border-radius:.6rem}
