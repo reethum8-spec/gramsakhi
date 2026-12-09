@@ -4,8 +4,6 @@
 
 ![Fields and village rooftops near Nandi Hills in Karnataka](frontend/images/nandi-village.webp)
 
-*Village near Nandi Hills, Karnataka. [Photograph by Dhruv Anandath](https://commons.wikimedia.org/wiki/File:Bird%27s_Eye_From_Nandi_Hills.jpg), cropped · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
-
 GramSakhi helps residents and field teams find village infrastructure, report a problem and follow the evidence through to an independently checked repair. The private pilot covers eight villages in Devanahalli taluk, Karnataka. A mapped road establishes where a road is recorded. A dated field inspection establishes what a verifier observed there.
 
 ## Using GramSakhi
