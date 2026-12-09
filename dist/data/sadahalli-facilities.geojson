@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "name": "Sadahalli OSM facility candidates (1.5 km PHC study radius)",
+  "study_area_note": "Proximity search only; not an official village boundary. OSM features are not field-verified.",
+  "source": "OpenStreetMap contributors, ODbL; Overpass API",
+  "osm_base_timestamp_utc": "2026-11-26T21:39:21Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "node/7202935873",
+      "geometry": { "type": "Point", "coordinates": [77.6458547, 13.2061890] },
+      "properties": {
+        "osm_type": "node",
+        "osm_id": 7202935873,
+        "name": "Sadahalli PHC",
+        "name:kn": "ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರ",
+        "description": "Primary Health Centre",
+        "healthcare": "centre",
+        "addr:postcode": "562110",
+        "addr:subdistrict": "Devanahalli",
+        "source": "OpenGovernmentData",
+        "verified_in_field": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1279687976",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [77.6377343, 13.1989802],
+          [77.6382011, 13.1988688],
+          [77.6381043, 13.1984844],
+          [77.6376375, 13.1985958],
+          [77.6377343, 13.1989802]
+        ]]
+      },
+      "properties": {
+        "osm_type": "way",
+        "osm_id": 1279687976,
+        "name": null,
+        "amenity": "school",
+        "within_official_village_boundary": null,
+        "verified_in_field": false
+      }
+    }
+  ]
+}

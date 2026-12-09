@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795777200000,
+      "tag": "0000_reporting",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796010000000,
+      "tag": "0001_ticket_village",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796047200000,
+      "tag": "0002_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796083200000,
+      "tag": "0003_village_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796092800000,
+      "tag": "0004_private_tracking_and_register",
+      "breakpoints": true
+    }
+  ]
+}

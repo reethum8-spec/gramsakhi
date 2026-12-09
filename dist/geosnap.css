@@ -1,0 +1,9 @@
+.geo-panel{padding:1rem;border:1px solid #b5cbbf;border-radius:1rem;background:linear-gradient(120deg,#eef4e7,#fff)}
+.geo-panel summary{font-size:1.2rem;font-weight:750;cursor:pointer}.geo-actions,.geo-coords{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin:.7rem 0}
+.geo-coords label{flex:1;min-width:7rem}.geo-panel :is(video,img#geo-preview){width:100%;max-height:22rem;object-fit:contain;background:#142c26;border-radius:.65rem}
+#geo-map{height:15.5rem;position:relative;isolation:isolate;background:#edf1e7;z-index:0}
+.reports .geo-upload input{font-size:.85rem;width:100%;max-width:19rem}.geo-actions label{max-width:100%}
+#step-label{color:#485f4c;font-size:.92rem}.kind-options{grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr))}
+#ticket-photos figure{margin:.75rem 0}#ticket-photos img{width:100%;max-height:23rem;object-fit:contain;background:#e9efe5}#ticket-photos figcaption{overflow-wrap:anywhere}
+.photo-compare{position:relative;aspect-ratio:4/3;background:#1a3026}.photo-compare img{position:absolute;inset:0;height:100%;max-height:none!important}.photo-compare img:last-child{clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#queue-controls{padding:.7rem;background:#eff4e6;border-radius:.6rem}.geo-category-picks{display:flex;flex-wrap:wrap;gap:.35rem}.reports .geo-category-picks button{border-radius:1.5rem;min-height:44px;font-size:.85rem}

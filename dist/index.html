@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#13382e">
+  <meta name="description" content="Explore village maps, infrastructure records and their sources in Devanahalli, Karnataka.">
+  <title>GramSakhi · Village Asset Explorer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23164c3d'/%3E%3Cpath d='m8 17 7-4 10 4 7-4v13l-7 4-10-4-7 4zm7-4v13m10-9v13' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pilot.css">
+  <link rel="stylesheet" href="villages.css">
+  <link rel="stylesheet" href="atlas.css?v=insights1">
+  <script defer src="data.js"></script>
+  <script defer src="aerial.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="villages.js"></script>
+  <script defer src="navigation.js"></script>
+  <script defer src="map-gestures.js"></script>
+  <script defer src="pilot.js?v=destinations1"></script>
+  <script defer src="sadahalli-validation.js"></script>
+  <link rel="stylesheet" href="/navigation.css">
+<link rel="stylesheet" href="/ai-review.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#villages" aria-label="GramSakhi home">
+        <span class="brand-symbol" data-icon="brand"></span>
+        <span><strong>GramSakhi</strong><small>VILLAGE ASSET MAPPING</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#villages" data-page="sadahalli"><span data-icon="map"></span> Village explorer</a>
+        <a id="village-report-link" href="#villages"><span data-icon="clipboard"></span> Report &amp; track</a>
+      </nav>
+      <a id="atlas-session" class="atlas-session" href="/reports.html#access">Workflow access</a>
+    </aside>
+    <button type="button" id="geo-fab" aria-label="Open GeoSnap camera"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/></svg> GeoSnap</button><div class="workspace">
+      <header class="topbar">
+        <div class="project-label">Devanahalli, Karnataka</div>
+        <span class="sample-badge"><span data-icon="database"></span><span id="data-environment-label">Source-linked data</span></span>
+      </header>
+      <main id="main" class="content" tabindex="-1" data-current-page="sadahalli">
+        <div class="page-heading">
+          <figure class="landscape-photo">
+            <img src="images/nandi-village.webp" srcset="images/nandi-village-small.webp 800w, images/nandi-village.webp 1800w" sizes="(max-width: 700px) 100vw, calc(100vw - 220px)" alt="Fields, village rooftops and a winding road near Nandi Hills, Karnataka" width="1800" height="1200" fetchpriority="high">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:Bird%27s_Eye_From_Nandi_Hills.jpg">Village near Nandi Hills · Dhruv Anandath</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped</figcaption>
+          </figure>
+          <div class="page-heading-copy">
+            <h1 id="page-title">Every Village. Every Asset.</h1>
+            <p id="page-description">Find roads, water facilities, schools and healthcare on the map.</p>
+            <div class="hero-actions"><button type="button" id="browse-villages">Explore villages</button><button type="button" id="hero-feedback"><span data-icon="clipboard"></span> Report a local issue</button><button type="button" id="open-ai-review">AI photo review</button></div>
+          </div>
+        </div>
+        <div class="scope-bar" hidden>
+          <div class="area-control">
+            <label for="area">Select area</label>
+            <div class="area-select"><span class="area-pin" data-icon="pin"></span><select id="area"></select><span class="area-chevron" data-icon="chevron"></span></div>
+          </div>
+          <p id="scope-summary" class="scope-summary"></p>
+          <div class="view-toggle" id="view-toggle" role="group" aria-label="Explorer layout">
+            <button type="button" data-layout="split" aria-pressed="true"><span data-icon="split"></span> Map &amp; list</button>
+            <button type="button" data-layout="list" aria-pressed="false"><span data-icon="list"></span> List only</button>
+          </div>
+        </div>
+
+        <section id="view-explorer" class="page" aria-labelledby="page-title" hidden>
+          <div id="category-counts" class="metric-grid" aria-label="Filter by asset category"></div>
+          <div class="explorer-grid" id="explorer-grid">
+            <section class="card map-card" id="map-card" aria-labelledby="map-heading">
+              <div class="card-header map-header">
+                <div><h2 id="map-heading">Asset map</h2><p id="map-location"></p></div>
+                <div class="map-header-actions">
+                  <span class="map-total" id="map-total"></span>
+                  <div class="view-toggle map-mode" id="map-mode" role="group" aria-label="Map perspective">
+                    <button type="button" data-mode="flat" aria-label="2D map" aria-pressed="false">2D</button>
+                    <button type="button" data-mode="relief" aria-label="3D map" aria-pressed="true">3D</button>
+                  </div>
+                </div>
+              </div>
+              <div class="map-stage" id="map-stage" data-mode="relief" tabindex="0" role="region" aria-label="Interactive village map" aria-describedby="map-instructions">
+                <span class="sr-only" id="map-instructions">Drag or use the arrow keys to pan. Pinch with two fingers or use plus and minus to zoom. In 3D, use Q and E to rotate. Press 0 to reset the view. Select a marker or a directory entry to open its record.</span>
+                <canvas id="map-canvas" aria-hidden="true"></canvas>
+                <div id="map-pins" class="map-pins"></div>
+                <div class="map-north" aria-hidden="true"><span>N</span><i></i></div>
+                <div class="map-rotation" id="map-rotation" role="group" aria-label="3D rotation">
+                  <button type="button" id="rotate-left" title="Rotate left" aria-label="Rotate left" data-icon="rotateLeft"></button>
+                  <button type="button" id="rotate-right" title="Rotate right" aria-label="Rotate right" data-icon="rotateRight"></button>
+                </div>
+                <div class="map-controls" aria-label="Map controls">
+                  <button type="button" id="zoom-in" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button>
+                  <button type="button" id="zoom-out" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button>
+                  <button type="button" id="map-reset" title="Reset map view" aria-label="Reset map view" data-icon="target"></button>
+                </div>
+                <span class="map-credit" id="map-credit">AI-generated aerial imagery · Sample locations</span>
+              </div>
+              <div class="map-legend" id="map-legend"></div>
+            </section>
+            <section class="card directory" aria-label="Asset directory">
+              <div id="directory-list">
+                <div class="card-header directory-header">
+                  <div><h2>Asset directory</h2><p id="directory-count" role="status"></p></div>
+                </div>
+                <div class="directory-controls">
+                  <label class="search-field"><span data-icon="search"></span><input id="asset-search" type="search" placeholder="Search by asset or village" aria-label="Search assets"></label>
+                  <div class="directory-filters">
+                    <label for="quality">Data quality</label>
+                    <div class="select-wrap"><select id="quality"><option value="">All records</option><option value="review">Needs review</option><option value="complete">Complete fields</option></select><span data-icon="chevron"></span></div>
+                    <button type="button" class="text-button" id="clear-filters" hidden>Reset filters</button>
+                  </div>
+                </div>
+                <div class="asset-list" id="asset-list"></div>
+              </div>
+              <div id="asset-detail" hidden></div>
+            </section>
+          </div>
+          <div class="context-note"><span data-icon="info"></span><p>Asset names, locations, and conditions are illustrative. <a href="#sources">See how the data was made</a></p></div>
+        </section>
+
+        <section id="view-sadahalli" class="page" aria-labelledby="page-title" hidden>
+
+          <section id="atlas-home" aria-label="Available coverage">
+<details class="ai-review" id="ai-review">
+ <summary>AI photo review</summary>
+ <p>Check a village infrastructure photo for visible damage and suggested field checks. The photo stays on this device. Suggestions are in English and require human review.</p>
+ <label>Infrastructure photo <input type="file" accept="image/jpeg,image/png,image/webp" data-ai-file></label>
+ <button type="button" data-ai-run disabled>Analyse photo</button>
+ <p role="status" data-ai-status></p><div data-ai-result></div>
+ </details>
+            <p id="availability-note"></p><div id="inventory-totals" class="inventory-totals" aria-label="Catalogue statistics"></div>
+            <div class="home-heading"><h2 tabindex="-1" id="village-cards-title">Choose a village</h2><p>Devanahalli taluk, Karnataka</p></div>
+            <div id="village-cards" class="village-cards"></div>
+            <div class="atlas-features">
+              <button type="button" id="home-terrain"><span data-icon="layers"></span><strong>Explore terrain</strong><small>Rotate the elevation model across all eight villages.</small></button>
+              <button type="button" id="home-camera"><span data-icon="image"></span><strong>GeoSnap field report</strong><small>Photograph an asset and mark its location.</small></button>
+            </div>
+          </section>
+          <section class="village-context card" aria-label="Village selection">
+            <div>
+              <span class="atlas-region">Bengaluru Rural · Karnataka</span><h2 id="village-name">Explore all villages</h2>
+              <p id="village-location">Select a village to explore its infrastructure.</p>
+            </div>
+            <svg id="village-locator" viewBox="0 0 152 100" aria-hidden="true" focusable="false"></svg>
+            <label for="village-select">Choose a village
+              <select id="village-select">
+                <option value="villages">All villages</option>
+              </select>
+            </label>
+          </section>
+          <dialog id="report-village-picker" aria-labelledby="report-picker-title"><form method="dialog"><h2 id="report-picker-title">Choose a village to report in</h2><div id="report-village-options"></div><button>Cancel</button></form></dialog>
+          <div class="village-tabs" role="tablist" aria-label="Village information">
+            <button id="village-map-tab" type="button" role="tab" aria-selected="true" aria-controls="village-map-panel">Map</button>
+            <button id="village-assets-tab" type="button" role="tab" aria-selected="false" aria-controls="village-assets-panel" tabindex="-1">Assets</button>
+            <button id="village-sources-tab" type="button" role="tab" aria-selected="false" aria-controls="village-sources-panel" tabindex="-1">Sources &amp; verification</button>
+          </div>
+          <div id="village-map-panel" role="tabpanel" aria-labelledby="village-map-tab" tabindex="0">
+            <section class="card pilot-map-card" aria-labelledby="village-map-title">
+              <div class="atlas-viewport" id="atlas-viewport">
+              <div class="card-header pilot-map-header">
+                <div><h2 id="village-map-title">Village locations</h2><p id="village-map-description">Select a village pin to explore its records.</p></div>
+                <div class="village-map-actions"><button type="button" id="terrain-open">3D terrain</button>
+                  <button type="button" id="village-map-overview">Show all villages</button>
+                  <div class="pilot-view-switch" role="group" aria-label="Map layer">
+                    <button type="button" data-pilot-view="flat" aria-pressed="false">2D map</button>
+                    <button type="button" data-pilot-view="aerial" aria-pressed="true">Aerial</button>
+                  </div>
+                </div>
+              </div>
+              <div class="map-category-chips" role="group" aria-label="Filter map by asset category">
+                <button type="button" data-map-category="" aria-pressed="true">All assets</button>
+                <button type="button" data-map-category="Road" aria-pressed="false">Roads</button>
+                <button type="button" data-map-category="Water" aria-pressed="false">Water</button>
+                <button type="button" data-map-category="Education" aria-pressed="false">Schools</button>
+                <button type="button" data-map-category="Healthcare" aria-pressed="false">Healthcare</button>
+                <button type="button" data-map-category="Transport" aria-pressed="false">Transport</button>
+              </div>
+              <div class="pilot-map-stage" id="pilot-map-stage" data-view="aerial">
+                <div id="sadahalli-map" role="region" tabindex="0" aria-label="Village map. Drag or use arrow keys to pan. Pinch with two fingers or use plus and minus to zoom."></div>
+                <div class="pilot-map-hud">
+                  <div class="pilot-map-tools" role="group" aria-label="Map controls">
+                    <button type="button" id="pilot-zoom-in" aria-label="Zoom in">+</button>
+                    <button type="button" id="pilot-zoom-out" aria-label="Zoom out">−</button>
+                    <button type="button" id="atlas-fullscreen" aria-label="Enter full screen" aria-pressed="false" title="Enter full screen">⛶</button>
+                    <button type="button" id="pilot-reset" aria-label="Reset map view">⌖</button>
+                  </div>
+                </div>
+                <div id="pilot-map-status" class="pilot-map-status" role="status">Loading map…</div>
+                <div class="atlas-north" aria-label="North is up"><span>N</span><i></i></div>
+                <div class="atlas-scale" id="atlas-scale" aria-label="Map scale"></div>
+                <div id="pilot-popup" class="pilot-popup-overlay" hidden></div>
+              </div>
+              <p class="pilot-attribution" id="sadahalli-map-caption">
+                <span id="map-credit-osm" hidden>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
+                <span id="map-credit-aerial"><a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://cloudless.eox.at/license-non-commercial">CC BY-NC-SA 4.0</a> · Map features © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
+              </p>
+              </div>
+              <dialog id="terrain-dialog"><form method="dialog"><button>Close terrain</button></form><h2>Terrain explorer</h2><div id="terrain-host"></div></dialog>
+              <dialog id="atlas-screen-dialog" aria-label="Full-screen village map"></dialog>
+              <div class="atlas-controls" role="group" aria-label="Map overlays"><strong>Map layers</strong>
+                <label><input type="checkbox" id="atlas-villages" checked>Village pins</label>
+                <label><input type="checkbox" id="atlas-assets" checked>Asset pins</label>
+                <label><input type="checkbox" id="atlas-shapes" checked>Roads &amp; footprints</label>
+                <label><input type="checkbox" id="atlas-labels" checked>Names</label>
+              </div>
+              <ul class="map-pin-legend" aria-label="Asset pin status">
+                <li class="pin-verified">Verified resolution</li>
+                <li class="pin-pending">Field verification pending</li>
+                <li class="pin-open">Open issue</li>
+              </ul>
+              <p id="map-filter-status" class="map-filter-status" role="status"></p>
+              <details class="atlas-detail" id="atlas-detail"><summary>Inspect detailed satellite imagery</summary>
+                <label for="atlas-target">Location</label> <select id="atlas-target"></select>
+                <a id="atlas-external" target="_blank" rel="noopener noreferrer">Open in ArcGIS</a>
+                <iframe id="atlas-frame" title="Esri World Imagery close-up" referrerpolicy="no-referrer" allowfullscreen></iframe>
+                <p>Esri World Imagery · Image dates and ground resolution vary by location.</p>
+              </details>
+              <div class="village-aerial-help" id="village-aerial-help">
+                <p>Satellite overview · 10 m per pixel</p>
+                <a id="village-satellite-detail" target="_blank" rel="noopener noreferrer">Open detailed satellite in Google Maps</a>
+              </div>
+
+            </section>
+          </div>
+          <div id="village-assets-panel" role="tabpanel" aria-labelledby="village-assets-tab" tabindex="0" hidden>
+            <section class="card pilot-records" aria-labelledby="village-assets-title">
+              <div class="card-header"><div><h2 id="village-assets-title">Asset records</h2><p id="village-assets-note"></p></div><span id="village-record-count" class="pilot-inventory-count" hidden></span></div>
+              <div class="village-asset-filter" id="village-asset-filter" hidden>
+                <label for="village-asset-category">Category</label>
+                <select id="village-asset-category">
+                  <option value="">All categories</option>
+                  <option value="Road">Roads</option>
+                  <option value="Water">Water</option>
+                  <option value="Education">Schools</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Transport">Transport</option>
+                </select>
+              </div>
+              <div class="pilot-record-list" id="pilot-record-list"></div>
+            </section>
+          <details id="village-dashboard" class="card atlas-panel" hidden><summary>Village inventory and reporting</summary>
+            <label>Compare with <select id="compare-village"></select></label>
+            <p id="workflow-summary"></p><p id="chart-caption"></p><div id="coverage-chart"></div>
+            <p>Counts describe catalogue records. Field-survey coverage and current functionality are unknown.</p>
+          </details>
+          <details id="village-pulse" class="card atlas-panel"><summary>Village Pulse</summary><p>Recent reporting activity visible to your account.</p><ul id="pulse-events"></ul><p id="pulse-status" role="status"></p></details>
+          <section class="card pilot-passport" hidden id="pilot-passport" aria-labelledby="pilot-passport-heading">
+            <div class="pilot-passport-top"><div><span class="pilot-eyebrow">SOURCE-LINKED · ASSET PASSPORT</span><h2 id="pilot-passport-heading">Sadahalli PHC</h2><p id="pilot-passport-subtitle">Primary Health Centre · Healthcare</p></div><span class="pilot-verify-badge" id="pilot-passport-status">Field verification pending</span></div>
+            <div class="pilot-passport-layout"><div class="pilot-facts" id="pilot-passport-facts" aria-live="polite"></div><div class="pilot-passport-review"><h3>Evidence and open questions</h3><div id="pilot-passport-evidence"></div><div class="pilot-passport-actions"><button type="button" id="pilot-passport-map">Locate on 2D map</button><a id="pilot-passport-source" href="https://www.openstreetmap.org/node/7202935873" target="_blank" rel="noopener noreferrer">Open source record</a><a id="pilot-passport-report" href="/reports.html">Report an issue or correction</a></div></div></div>
+            <div id="passport-history" class="atlas-panel"></div><p class="pilot-passport-footnote">Map records describe the source feature. Current condition and ownership require separate evidence.</p>
+          </section>
+          </div>
+          <div id="village-sources-panel" role="tabpanel" aria-labelledby="village-sources-tab" tabindex="0" hidden>
+            <p class="village-problem"><strong>Village asset records are spread across multiple sources.</strong></p>
+            <div id="sadahalli-sources">
+          <section class="card pilot-governance" aria-labelledby="pilot-governance-heading">
+            <h2 id="pilot-governance-heading">Village identity</h2>
+            <div class="pilot-admin-grid" id="pilot-admin-grid" aria-live="polite"><p>Loading administrative records…</p></div>
+            <details class="village-disclosure"><summary>View all source references</summary><div class="pilot-source-register" id="pilot-source-register"></div></details>
+            <p class="pilot-source-caveat">A published 2011 village identifier and an administrative listing support the village identity. Neither establishes present-day facility condition. The Survey of India polygon was checked locally. Reproduction permission for a visible overlay is pending.</p>
+          </section>
+          <details class="card pilot-validation village-disclosure"><summary id="pilot-validation-heading">Validation worklist</summary>
+            <div class="pilot-validation-toolbar"><label for="pilot-validation-filter">Review area <select id="pilot-validation-filter"><option value="All">All areas</option><option value="Boundary">Boundary</option><option value="Identity">Identity</option><option value="Service">Service</option><option value="Coverage">Coverage</option><option value="Governance">Governance</option></select></label><label for="pilot-validation-search">Find a task <input id="pilot-validation-search" type="search" placeholder="School, PHC, water…"></label><button type="button" id="pilot-validation-export" disabled>Export visible tasks CSV</button></div>
+            <div class="pilot-validation-table-wrap" id="pilot-validation-register" aria-live="polite"><p class="pilot-loading">Loading validation worklist…</p></div>
+            <div class="pilot-validation-footer"><span id="pilot-validation-count" hidden></span><span id="pilot-validation-status">Preparing source register…</span><a href="data/sadahalli-validation.json" target="_blank" rel="noopener noreferrer">Open structured source file</a></div>
+          </details>
+              <details class="card village-disclosure">
+                <summary>Download source data</summary>
+                <ul>
+                  <li><a href="data/sadahalli-facilities.geojson" download>Facility features (GeoJSON)</a> · <a href="data/sadahalli-facilities.ql" download>Overpass query</a></li>
+                  <li><a href="data/sadahalli-road-candidates.geojson" download>Road candidates (GeoJSON)</a> · <a href="data/sadahalli-roads-water.ql" download>Road and water query</a></li>
+                  <li><a href="data/sadahalli-validation.json" download>Source register (JSON)</a></li>
+                </ul>
+              </details>
+            </div>
+            <section class="card village-source-summary" id="nearby-sources" hidden aria-labelledby="nearby-source-title">
+              <h2 id="nearby-source-title">Village identity</h2>
+              <dl><div><dt>Census 2011 village code</dt><dd id="nearby-census-code"></dd></div><div><dt>Taluk</dt><dd>Devanahalli</dd></div><div><dt>District</dt><dd>Bengaluru Rural</dd></div></dl>
+              <p id="nearby-location-note">The map uses a sourced village reference point.</p>
+              <ul>
+                <li><a href="https://censusindia.gov.in/nada/index.php/catalog/6774">Census of India village directory</a></li>
+                <li><a href="https://bangalorerural.nic.in/en/village-panchayats/">Bengaluru Rural district village list</a></li>
+                <li><a id="nearby-map-source">View map location source</a></li>
+                <li><a href="https://surveyofindia.gov.in/pages/village-boundary-data-base-of-entire-india">Survey of India village boundaries</a></li>
+                <li><a href="data/nearby-village-assets.json" download>Download the seven-village asset extract (JSON)</a></li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <section id="view-planning" class="page" aria-labelledby="page-title" hidden>
+          <div id="planning-summary" class="metric-grid planning-metrics"></div>
+          <div class="analysis-grid">
+            <section class="card analysis-card" aria-labelledby="distribution-heading">
+              <div class="card-header"><div><h2 id="distribution-heading">Asset distribution</h2><p>Sample records by infrastructure category</p></div><span class="panel-icon" data-icon="chart"></span></div>
+              <div class="distribution-chart" id="distribution"></div>
+            </section>
+            <section class="card analysis-card" aria-labelledby="priority-heading">
+              <div class="card-header"><div><h2 id="priority-heading">Planning insights</h2><p>Follow-up examples based on the selected area</p></div><span class="panel-icon" data-icon="clipboard"></span></div>
+              <div id="priority-list" class="priority-list"></div>
+            </section>
+          </div>
+          <section class="card analysis-card village-card" aria-labelledby="village-heading">
+            <div class="card-header"><div><h2 id="village-heading">Village breakdown</h2><p>Counts of sample records in the selected area</p></div></div>
+            <div id="village-breakdown" class="table-wrap"></div>
+          </section>
+          <div class="context-note"><span data-icon="info"></span><p>A zero count means the sample contains no record in that category. It does not establish an infrastructure gap.</p></div>
+        </section>
+
+        <section id="view-sources" class="page" aria-labelledby="page-title" hidden>
+          <div class="source-notice">
+            <span data-icon="flask"></span>
+            <div><h2>Source-backed pilot and design sandbox</h2><p>Published village records and the sample dataset have separate source catalogues. Check the evidence before relying on an infrastructure record.</p></div>
+          </div>
+          <div class="source-grid">
+            <section class="card analysis-card">
+              <div class="card-header"><div><h2>Source catalogue</h2><p>Where each layer comes from</p></div><span class="panel-icon" data-icon="database"></span></div>
+              <div class="catalogue">
+                <article><span class="catalogue-icon" data-icon="database"></span><div><h3>Sadahalli source register</h3><p>OpenStreetMap · Census 2011 · Bangalore Rural district</p><p>See the Sadahalli village page for OSM asset passports, official village identifier, source limitations and the validation worklist.</p></div></article>
+                <article><span class="catalogue-icon" data-icon="layers"></span><div><h3>Design sandbox dataset</h3><p>Version 1.0 · Sample data</p><p>Fictional asset names, IDs, conditions, and inspection dates. Used for interface and interaction development only.</p></div></article>
+                <article><span class="catalogue-icon" data-icon="map"></span><div><h3>Aerial basemap</h3><p>AI-generated views of fictional Karnataka-style villages, with simulated elevation in 3D. Roads, boundaries, and facility locations are sample overlays.</p></div></article>
+                <article><span class="catalogue-icon" data-icon="image"></span><div><h3>Village banner</h3><p>AI-generated illustration of a fictional village.</p></div></article>
+              </div>
+            </section>
+            <section class="card analysis-card">
+              <div class="card-header"><div><h2>Data-quality method</h2><p>How record readiness is assessed</p></div><span class="panel-icon" data-icon="clipboard"></span></div>
+              <div class="quality-method">
+                <p><strong>Complete fields</strong> means a record has a name, category, village, geometry, source, condition, and sample inspection date.</p>
+                <p><strong>Needs review</strong> means at least one of those fields is missing. Open a record to see which fields need attention.</p>
+                <p><strong>Field verification</strong> has not been performed. Completeness describes the sample fields only.</p>
+              </div>
+            </section>
+          </div>
+          <section class="card analysis-card village-card" aria-labelledby="readiness-heading">
+            <div class="card-header"><div><h2 id="readiness-heading">Data readiness by category</h2><p id="source-scope"></p></div></div>
+            <div id="readiness-breakdown" class="table-wrap"></div>
+          </section>
+        </section>
+        <footer class="village-footer">GramSakhi is an independent service. Government datasets are credited where used.</footer>
+        <noscript><p>Enable JavaScript to explore the sample asset records.</p></noscript>
+      </main>
+    </div>
+  </div>
+<script type="module" src="/ai-review.js"></script></body>
+</html>

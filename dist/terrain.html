@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Terrain · GramSakhi</title>
+  <link rel="stylesheet" href="terrain.css">
+  <script defer src="villages.js"></script>
+  <script defer src="terrain.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Terrain relief</h1><p>Devanahalli, Karnataka</p></div>
+      <label>Location <select id="place"><option value="">All villages</option></select></label>
+    </header>
+    <section class="terrain-stage" aria-label="Interactive terrain model">
+      <canvas id="terrain" tabindex="0" aria-label="Terrain model. Use the arrow keys to orbit, plus and minus to zoom, and Home to reset."></canvas>
+      <div class="terrain-tools" role="group" aria-label="Terrain controls">
+        <button type="button" id="left" aria-label="Rotate left" title="Rotate left">↶</button>
+        <button type="button" id="right" aria-label="Rotate right" title="Rotate right">↷</button>
+        <button type="button" id="in" aria-label="Zoom in" title="Zoom in">+</button>
+        <button type="button" id="out" aria-label="Zoom out" title="Zoom out">−</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+      <p id="loading" role="status">Loading elevation model…</p>
+    </section>
+    <div class="terrain-info">
+      <div><p id="selection" aria-live="polite"></p><p id="range"></p></div>
+      <label>Vertical scale <select id="relief"><option value="1">1× true scale</option><option value="6" selected>6× relief</option><option value="12">12× relief</option></select></label>
+    </div>
+    <footer>Drag or use arrow keys to rotate. Pinch or use + and − to zoom. <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Elevation sources and attribution</a>. Elevation data courtesy of the U.S. Geological Survey.</footer>
+  </main>
+</body>
+</html>

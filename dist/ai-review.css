@@ -1,0 +1,7 @@
+.ai-review{box-sizing:border-box;width:100%;min-width:0;padding:1rem clamp(1rem,3vw,2rem);margin-block:1rem;background:#f0f5ed;border:1px solid #bfd0c2;border-radius:1rem;color:#183f32;font:inherit;text-align:start}
+.ai-review summary{cursor:pointer;font-weight:700;font-size:1.125rem;padding-block:.4rem}
+.ai-review p{max-width:65ch;line-height:1.55}
+.ai-review input{display:block;max-width:100%;margin:.5rem 0}
+.ai-review button{min-height:44px;padding:.55rem 1rem;border:0;border-radius:.55rem;background:#20583f;color:white;font:inherit;cursor:pointer}
+.ai-review button:disabled{opacity:.6;cursor:default}
+.ai-review [data-ai-result]{white-space:pre-wrap;overflow-wrap:anywhere}

@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ask GramSakhi</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/reports.css"><link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/ask.css"><script defer src="/villages.js"></script><script defer src="/navigation.js"></script><script type="module" src="/ask.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a><div class="shell"><aside class="sidebar">
+      <a class="brand" href="/#sadahalli" data-village-back aria-label="GramSakhi">
+        <span class="brand-symbol" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="m3 8 6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 5v13m6-10v13M18 3v4m-2-2h4"/></svg></span>
+        <span><strong>GramSakhi</strong><small>VILLAGE ASSET MAPPING</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/#sadahalli" data-village-back data-text="explorer">Village explorer</a>
+        <a href="/reports.html" id="reports-nav" aria-current="page" data-text="reportNav">Report &amp; track</a>
+      </nav>
+    </aside>
+<main id="main" class="ask-page">
+  <header class="ask-head"><div class="guide-profile"><img class="sakhi-face" src="/images/sakhi-guide.webp" alt=""><div><strong>Ask GramSakhi</strong><small>Village guide · ಗ್ರಾಮಸಖಿ</small></div></div><select id="lang" aria-label="Language / ಭಾಷೆ"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select></header>
+  <div class="ask-thread">
+    <section id="welcome">
+
+      <h1 id="welcome-title">What would you like to know?</h1>
+      <div id="starters"></div>
+    </section>
+    <div id="conversation" role="log" aria-live="polite"></div>
+    <form id="chat"><label for="question" id="prompt"></label>
+      <div class="composer"><textarea id="question" maxlength="2000" rows="2" required></textarea><button id="send"></button></div>
+      <label id="hosted-label" hidden><input type="checkbox" id="hosted"> Use OpenAI for general questions · sends your last five questions and selected village</label><small id="mode" role="status"></small><small id="thinking" role="status"></small>
+    </form>
+    <details id="follow-up" hidden><summary id="actions-label"></summary>
+      <label for="village" id="village-label"></label><select id="village"></select>
+      <div class="ask-actions"><button type="button" id="draft"></button><a id="track"></a></div><p id="notice" role="status"></p>
+    </details>
+  </div>
+</main></div></body></html>

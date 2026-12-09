@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-27",
+  "scope": "Sadahalli source and validation register",
+  "village": {
+    "name": "Sadahalli",
+    "census2011Code": "625397",
+    "district": "Bangalore Rural",
+    "taluk": "Devanahalli",
+    "hobli": "Kasaba",
+    "villageAccountantCircle": "Kannamangala",
+    "officialBoundaryStatus": "Survey of India polygon checked locally · reproduction permission pending",
+    "mapStudyRadiusMetres": 1500,
+    "referenceCoordinate": [
+      77.64585,
+      13.20619
+    ],
+    "boundaryEvidence": {
+      "sourceId": "soi",
+      "archiveSha256": "335ed9815a54892474923ab18f81f6e1d9f527c0b617c1ff4c96fc8e4df46c1f",
+      "sourceRecordId": 6002,
+      "sourceVillageCodeField": "Vill_LGD",
+      "areaSquareMetres": 3966555,
+      "relations": {
+        "node/7202935873": "inside",
+        "way/1279687976": "outside",
+        "node/2470878246": "inside",
+        "node/2470898534": "inside"
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "census",
+      "title": "District Census Handbook: Bangalore Rural, Part A",
+      "publisher": "Office of the Registrar General & Census Commissioner, India",
+      "referenceYear": "2011 Census",
+      "status": "Identity checked",
+      "supports": "Sadahalli village code 625397 in Devanahalli CD Block",
+      "limitations": "Historical administrative identity; not current asset status or boundary geometry",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/586/download/1992/DH_2011_2929_PART_A_DCHB_BANGALORE_RURAL.pdf"
+    },
+    {
+      "id": "district",
+      "title": "Bangalore Rural district: Village & Panchayats list",
+      "publisher": "District Administration, Government of Karnataka",
+      "referenceYear": "Consulted 2026-11-27",
+      "status": "Identity checked",
+      "supports": "Devanahalli taluk, Kasaba hobli, Kannamangala VA circle, Sadahalli",
+      "limitations": "The table gives a village-accountant circle, not a downloadable polygon or official routing contact",
+      "url": "https://bangalorerural.nic.in/en/village-panchayats/"
+    },
+    {
+      "id": "osm",
+      "title": "OpenStreetMap facility features",
+      "publisher": "OpenStreetMap contributors, ODbL",
+      "referenceYear": "Extract 2026-11-26 21:39 UTC",
+      "status": "Geography sourced",
+      "supports": "Sadahalli PHC node and unnamed school polygon in a 1.5 km query; 2 transport nodes retained separately",
+      "limitations": "Community mapping is not authoritative evidence of ownership, operation, or current physical condition",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "boundary",
+      "title": "K-GIS administrative boundary downloads",
+      "publisher": "Karnataka State Remote Sensing Applications Centre, Government of Karnataka",
+      "referenceYear": "Website reviewed 2026-11-27",
+      "status": "Access review required",
+      "supports": "Official portal lists village-boundary downloads among its administrative GIS layers",
+      "limitations": "Portal warns of unauthorized data use. No Sadahalli polygon has been acquired or permission for redistribution established",
+      "url": "https://kgis.ksrsac.in/kgis/downloads.aspx"
+    },
+    {
+      "id": "nrdms",
+      "title": "Karnataka NRDMS village-boundary programme",
+      "publisher": "Karnataka State Council for Science & Technology",
+      "referenceYear": "Programme reference, date unspecified",
+      "status": "Source to contact",
+      "supports": "Programme lists village boundary data among taluk-level geographic layers",
+      "limitations": "Publication, licensing and Sadahalli-specific availability need confirmation",
+      "url": "https://kscst.org.in/nrdms.html"
+    },
+    {
+      "id": "soi",
+      "title": "Village Boundary Database of Entire India: Karnataka",
+      "publisher": "Survey of India, Government of India",
+      "referenceYear": "Archive files dated April 2026; checked 27 Nov 2026",
+      "status": "Geometry acquired and checked locally",
+      "supports": "One valid polygon record, OBJECTID 6002, village code 625397, Devanahalli, Bengaluru Rural. The mapped PHC and both bus-stop points fall inside. The unnamed school footprint lies outside.",
+      "limitations": "This is a spatial comparison against the published dataset. It does not establish facility operation, ownership or survey-grade cadastral alignment. Publisher permission is pending for reproducing the polygon.",
+      "url": "https://surveyofindia.gov.in/pages/village-boundary-data-base-of-entire-india"
+    },
+    {
+      "id": "education",
+      "title": "Karnataka Samagra Shiksha Project Approval Board, 2022–23",
+      "publisher": "Department of School Education & Literacy, Ministry of Education",
+      "referenceYear": "2022–23",
+      "status": "Historical school ID corroborated",
+      "supports": "GHPS Sadahalli appears under UDISE code 29210312001, row 6717.",
+      "limitations": "The record does not give coordinates or confirm current operation. It has not been linked to the unnamed OSM school footprint.",
+      "url": "https://dsel.education.gov.in/sites/default/files/2022-06/pab_karnataka_22_23.pdf"
+    },
+    {
+      "id": "jjm",
+      "title": "Jal Jeevan Mission village profile lookup",
+      "publisher": "Department of Drinking Water and Sanitation, Ministry of Jal Shakti",
+      "referenceYear": "Source located 27 Nov 2026",
+      "status": "Inventory intake pending",
+      "supports": "Official profile lookup accepts the LGD village code used by the Survey of India record.",
+      "limitations": "A village profile alone is insufficient to verify the locations or operating condition of individual water assets.",
+      "url": "https://ejalshakti.gov.in/JJM/JJMReports/profiles/rpt_VillageProfile.aspx"
+    },
+    {
+      "id": "road-lead",
+      "title": "Devanahalli road maintenance tender reference",
+      "publisher": "BiddingView, citing Karnataka Public Procurement Portal",
+      "referenceYear": "Tender FY 2026–27",
+      "status": "Secondary lead only",
+      "supports": "Tender PWD/2026-27/RD/WORK_INDENT40805 names a route from NH-7 towards Aradeshanahalli via Kannamangala, Sadahalli and Bettenahalli.",
+      "limitations": "Retrieve the primary tender and compare chainages with the road register and mapped segments; the lead does not confirm work completion, condition or maintenance responsibility for any mapped segment.",
+      "url": "https://biddingview.com/tenders/70f1eaa1-a7a2-4181-b319-151429e99609"
+    },
+    {
+      "id": "osm-road-screen",
+      "title": "Sadahalli road and water tag screening",
+      "publisher": "OpenStreetMap contributors, ODbL",
+      "referenceYear": "OSM mirror base 1 Jun 2026; extracted 27 Nov 2026",
+      "status": "Mapped road candidates",
+      "supports": "Sadahalli Main Road (way 779544368) and Poojenahalli Road (way 36993366) both cross the published village polygon. The selected drinking-water and storage tags returned no matching feature in the query bounding box.",
+      "limitations": "The OSM mirror is a dated snapshot. A mapping gap is not proof of facility absence. These OSM ways do not confirm public ownership, current condition or correspondence with tender chainages.",
+      "url": "https://www.openstreetmap.org/way/779544368"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "VAL-001",
+      "area": "Boundary",
+      "item": "Sadahalli Survey of India village polygon",
+      "requirement": "The single matched polygon was checked locally. Confirm reuse permission and cadastral alignment before adding a visible boundary layer.",
+      "priority": "High",
+      "status": "Geometry checked · permission pending",
+      "sourceId": "soi"
+    },
+    {
+      "id": "VAL-002",
+      "area": "Identity",
+      "item": "Unnamed school OSM way 1279687976",
+      "requirement": "Historical identity confirmed for GHPS Sadahalli (UDISE 29210312001). Obtain a current school profile and geolocated entrance or field evidence; the unnamed OSM polygon is outside the published boundary.",
+      "priority": "High",
+      "status": "Evidence needed",
+      "sourceId": "education"
+    },
+    {
+      "id": "VAL-003",
+      "area": "Boundary",
+      "item": "School village membership",
+      "requirement": "The complete OSM polygon is disjoint from the published village geometry. Identify the mapped site and independently locate GHPS Sadahalli.",
+      "priority": "High",
+      "status": "Outside published polygon · identity pending",
+      "sourceId": "soi"
+    },
+    {
+      "id": "VAL-004",
+      "area": "Service",
+      "item": "Sadahalli PHC OSM node 7202935873",
+      "requirement": "The OSM node is inside the published village polygon. Confirm facility registry ID, responsible health office, current operation and condition with dated evidence.",
+      "priority": "High",
+      "status": "Evidence needed",
+      "sourceId": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/7202935873"
+    },
+    {
+      "id": "VAL-005",
+      "area": "Coverage",
+      "item": "Drinking-water and storage assets",
+      "requirement": "Request a maintained water-asset inventory and coordinates from the relevant Panchayat or line department; deduplicate against field observations.",
+      "priority": "High",
+      "status": "Source intake pending",
+      "sourceId": "jjm"
+    },
+    {
+      "id": "VAL-006",
+      "area": "Coverage",
+      "item": "Public road inventory",
+      "requirement": "Obtain the primary tender for the cited route and a maintained public-road register. Match the official chainages to mapped segments and confirm ownership and condition.",
+      "priority": "High",
+      "status": "Source intake pending",
+      "sourceId": "road-lead"
+    },
+    {
+      "id": "VAL-007",
+      "area": "Service",
+      "item": "Sadahalli and Jade Garden bus stops",
+      "requirement": "Verify stop operation, official names and current service before adding them to a public-service inventory.",
+      "priority": "Medium",
+      "status": "Evidence needed",
+      "sourceId": "osm",
+      "sourceUrl": "https://www.openstreetmap.org/node/2470878246"
+    },
+    {
+      "id": "VAL-008",
+      "area": "Governance",
+      "item": "Issue-routing and closure authority",
+      "requirement": "The private GramSakhi workflow has internal acknowledgement and independent closure. Obtain actual department ownership, an authorized contact and an escalation procedure before routing civic complaints.",
+      "priority": "High",
+      "status": "Coordination pending",
+      "sourceId": "district"
+    }
+  ]
+}

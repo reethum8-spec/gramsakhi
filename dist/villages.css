@@ -1,0 +1,238 @@
+/* Village explorer */
+#view-sadahalli { display: grid; gap: 1rem; }
+.village-context { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.35rem; }
+.village-context h2 { font-size: clamp(1.4rem, 2vw, 1.8rem); letter-spacing: -.035em; }
+.village-context p { color: var(--muted); }
+.village-context label { display: grid; gap: .35rem; min-width: min(15rem, 100%); font-size: .9rem; font-weight: 700; }
+.village-context select { min-height: 2.75rem; padding: .45rem 2.25rem .45rem .8rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23183d2e' stroke-width='1.8' d='m5 8 5 5 5-5'/%3E%3C/svg%3E") right .7rem center / 1rem no-repeat; border: 1px solid #688c7b; border-radius: .45rem; appearance: none; }
+.village-tabs { display: flex; flex-wrap: wrap; gap: .25rem .7rem; border-bottom: 1px solid #b8cdc1; }
+.village-tabs button { min-height: 2.75rem; padding: .55rem .85rem; font-weight: 680; border: 0; border-bottom: 3px solid transparent; background: transparent; }
+.village-tabs button[aria-selected=true] { color: #135f4a; border-color: #135f4a; }
+.village-tabs button:hover { background: #e8f2ea; }
+#view-sadahalli #pilot-map-stage { height: clamp(350px, 55vh, 670px); aspect-ratio: auto; }
+#pilot-map-stage[data-view=aerial] #sadahalli-map { background: #283e33; }
+#pilot-map-stage .pilot-map-hud { z-index: 4; }
+#pilot-map-stage .pilot-map-tools button { width: 2.75rem; height: 2.75rem; }
+#pilot-map-stage .pilot-school-footprint polyline { fill: none; stroke: #b57922; stroke-width: 4; stroke-linejoin: round; }
+.pilot-view-switch button { min-height: 2.75rem; font-size: .9rem; }
+.pilot-attribution { min-height: 2rem; font-size: .8rem; }
+#pilot-record-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+#pilot-record-list .pilot-record-button { min-height: 5.8rem; padding: .75rem .95rem; border: 1px solid #e4ede7; }
+#pilot-record-list .pilot-record-desc, .pilot-passport-actions :is(button, a) { font-size: .9rem; }
+.village-source-summary { padding: 1.25rem; }
+.village-source-summary dl { display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
+.village-source-summary dt { color: var(--muted); }
+.village-source-summary dd { margin: .2rem 0 0; font-weight: 700; }
+.village-disclosure { padding: 1rem 1.25rem; }
+.village-disclosure summary { cursor: pointer; font-weight: 700; }
+.village-disclosure[open] summary { margin-bottom: .6rem; }
+#sadahalli-sources { display: grid; gap: .8rem; }
+#sadahalli-sources > * { margin-top: 0; }
+.pilot-governance > h2 { margin: 1rem 1.25rem 0; }
+.pilot-governance .pilot-source-register { padding-inline: 0; }
+.village-footer { margin-top: 1.2rem; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media (max-width: 550px) {
+  .village-context { align-items: stretch; flex-direction: column; }
+  .village-tabs { column-gap: .2rem; }
+  .village-tabs button { padding-inline: .5rem; font-size: .88rem; }
+  #view-sadahalli #pilot-map-stage { height: 365px; }
+}
+
+/* Location pins and native-resolution satellite overview */
+#view-sadahalli .pilot-map-hud { justify-content: flex-end; }
+#view-sadahalli .village-map-pin {
+  width: 27px;
+  height: 27px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  font-size: .88rem;
+}
+#view-sadahalli .village-location-pin { z-index: 4; }
+#view-sadahalli .village-location-pin.is-current { outline: 2px solid #24547e; outline-offset: 1px; }
+.village-map-pin-label {
+  position: absolute;
+  z-index: 5;
+  padding: 2px 6px;
+  border: 1px solid #dbe7df;
+  border-radius: .25rem;
+  background: #fffffff5;
+  color: #17372c;
+  font-size: .78rem;
+  font-weight: 730;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: 0 1px 5px #0a211e50;
+}
+.village-aerial-help {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  padding: .65rem .9rem .2rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.village-aerial-help a { font-weight: 700; }
+
+.village-problem {
+  padding: .65rem .85rem;
+  border-inline-start: 3px solid #a5bfb0;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: .9rem;
+}
+
+.village-map-actions {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+#village-map-overview {
+  min-height: 2.75rem;
+  border: 1px solid #a5bfb0;
+  border-radius: .5rem;
+  padding: .48rem .8rem;
+  background: white;
+  color: #135f4a;
+  font-size: .9rem;
+  font-weight: 700;
+}
+#village-map-overview:hover { background: var(--soft); }
+
+.village-asset-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  padding: 0 1.05rem .8rem;
+}
+.village-asset-filter label { font-size: .9rem; font-weight: 680; }
+.village-asset-filter select {
+  min-height: 2.75rem;
+  border: 1px solid #a5bfb0;
+  border-radius: .45rem;
+  padding: .35rem .6rem;
+  background: var(--paper);
+}
+.village-asset-empty { padding: .75rem 1.05rem; color: var(--muted); }
+#view-sadahalli .village-water-footprint { fill: #58abd56b; stroke: #16799a; }
+
+.village-context.card { background: linear-gradient(115deg,#0d3735,#135652); color: white; border: 0; border-radius: 16px; padding: clamp(1.2rem,3vw,2rem); }
+.village-context .atlas-region { font-size: .88rem; color: #c7eadd; letter-spacing: .04em; }
+.village-context h2 { font-size: clamp(1.8rem,3vw,2.5rem); color:white; }
+.village-context p { color:#dcece7; }
+.village-context select { color:#153c36; }
+.atlas-session { display:block; margin:1rem; padding:.75rem; color:inherit; font-weight:650; font-size:.9rem; }
+.atlas-controls { display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; align-items:center; padding:.6rem 1rem; border-bottom:1px solid #dbe6e0; }
+.atlas-controls label { display:flex; align-items:center; gap:.4rem; min-height:2.5rem; font-size:.9rem; cursor:pointer; }
+.atlas-controls input { accent-color:#136657; width:1rem; height:1rem; }
+.atlas-scale { position:absolute; z-index:3; bottom:12px; left:12px; text-align:center; background:#fffffff0; border:solid #163c36; border-width:0 2px 2px; font:650 .8rem/1.5 system-ui; pointer-events:none; }
+.atlas-detail { margin:.75rem 1rem; color:#153e36; }
+.atlas-detail summary { cursor:pointer; font-weight:700; padding:.5rem 0; }
+.atlas-detail select { max-width:100%; min-height:2.75rem; padding:.3rem; }
+.atlas-detail a { display:inline-block; margin:.5rem; }
+.atlas-detail iframe { display:block; width:100%; height:clamp(330px,58vh,620px); border:1px solid #bfd1ca; border-radius:.65rem; margin-top:.75rem; }
+.atlas-detail p { font-size:.88rem; margin-top:.4rem; }
+#view-sadahalli .village-map-pin { display:grid; place-items:center; padding:0; background:var(--marker-color); color:white; box-shadow:0 1px 5px #102b32ab; }
+.village-map-pin .icon { width:18px; height:18px; transform:none; }
+#view-sadahalli .village-location-pin { border-radius:8px; }
+#pilot-map-stage[data-view=aerial] .village-map-pin-label { background:#102d2df2; color:white; border-color:#91afa9; }
+#pilot-map-stage[data-view=aerial] .pilot-school-footprint polyline { stroke:#ffce71; }
+@media(max-width:700px){ .atlas-session { margin:.25rem; padding:.35rem; } }
+
+.map-category-chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem .8rem; }
+.map-category-chips button { min-height: 2.75rem; padding: .35rem .75rem; border: 1px solid #78978b; border-radius: 1.5rem; background: #fff; color: #173e37; font-size: .875rem; font-weight: 650; }
+.map-category-chips button[aria-pressed=true] { color: #fff; background: #135652; border-color: #135652; }
+.map-pin-legend { display: flex; flex-wrap: wrap; gap: .35rem 1rem; padding: .65rem 1rem 0; margin: 0; list-style: none; font-size: .875rem; }
+.map-pin-legend li { display: inline-flex; align-items: center; gap: .4rem; }
+.map-pin-legend li::before { content: ""; inline-size: .75rem; block-size: .75rem; border-radius: 50%; background: var(--pin-color); }
+.pin-verified { --pin-color: #136b42; }
+.pin-pending { --pin-color: #925100; }
+.pin-open { --pin-color: #b32231; }
+.map-filter-status { margin: .35rem 1rem; color: var(--muted); font-size: .875rem; }
+
+.village-context { position:relative; isolation:isolate; overflow:hidden; }
+#village-locator { position:absolute; z-index:-1; top:0; bottom:0; right:clamp(13rem,25%,21rem); height:100%; width:32%; color:#9ff3df; pointer-events:none; background-image:radial-gradient(circle,#a5e4d02b 1px,transparent 1.5px); background-size:14px 14px; mask-image:linear-gradient(90deg,transparent,#000 23%,#000 78%,transparent); }
+#village-locator circle { fill:#b2ecdb; stroke:#4be4c3; stroke-opacity:.28; stroke-width:5; }
+#village-locator .selected { fill:#fff2aa; stroke:#ffcc66; stroke-width:8; }
+.map-category-chips button { display:inline-flex; align-items:center; gap:.4rem; }
+.map-category-chips .icon { width:1.05rem; height:1.05rem; }
+.atlas-north { position:absolute; right:14px; bottom:12px; width:32px; padding:4px 0; border:1px solid #e2eae4; border-radius:16px; background:#13382ee8; color:#fff; font:700 .75rem/1 system-ui; display:grid; justify-items:center; gap:3px; pointer-events:none; }
+.atlas-north i { display:block; width:10px; height:15px; background:linear-gradient(90deg,#f7d886 50%,#fff 50%); clip-path:polygon(50% 0,100% 100%,50% 75%,0 100%); }
+.region-overview :is(.village-tabs,.map-category-chips,.atlas-controls,.map-pin-legend,#map-filter-status,#village-map-overview,#atlas-detail) { display:none; }
+#report-village-picker { max-width:min(28rem,92vw); border:0; padding:1.3rem; border-radius:1rem; margin:auto; color:#153c34; }
+#report-village-picker::backdrop,#atlas-screen-dialog::backdrop { background:#0a2329ac; }
+#report-village-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(10rem,1fr)); gap:.4rem; margin:1rem 0; }
+#report-village-options a,#report-village-picker button { border:1px solid #b4c8bc; background:#f5f9f6; border-radius:.5rem; padding:.65rem; color:#174433; }
+#atlas-screen-dialog { position:fixed; inset:0; margin:0; padding:0; border:0; width:100%; height:100%; max-width:none; max-height:none; }
+.atlas-viewport:fullscreen,#atlas-screen-dialog[open] .atlas-viewport { width:100%; height:100%; background:white; display:flex; flex-direction:column; overflow:auto; }
+#view-sadahalli :is(.atlas-viewport:fullscreen,#atlas-screen-dialog[open]) #pilot-map-stage { flex:1 0 10rem; min-height:10rem; height:auto; }
+body:has(#atlas-screen-dialog[open]) { overflow:hidden; }
+@media(max-width:600px) { #village-locator { right:0; top:0; height:58%; width:33%; opacity:.65; } .village-context>div { padding-right:15%; } }
+#village-locator polyline { fill:none; stroke:#b1e3c7; stroke-width:1; opacity:.6; }
+#village-locator polygon { fill:#6dd1e1; stroke:#8bd1d3; stroke-width:.55; opacity:.8; }
+
+/* The regional cover stays separate from the interactive, georeferenced map. */
+.landscape-photo, #hero-feedback { display: none; }
+[data-current-page=sadahalli] .page-heading {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(14rem, 23vw, 20rem);
+  padding: clamp(1.4rem, 4vw, 3.35rem);
+  padding-bottom: clamp(3.75rem, 5vw, 5rem);
+  overflow: hidden;
+  border-radius: 1.15rem;
+  background: #173d35;
+  color: #fff;
+}
+[data-current-page=sadahalli] .landscape-photo {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  margin: 0;
+  background: #244e40;
+}
+.landscape-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #092b25f5 0%, #0a2d26ea 23%, #0a2c25a6 49%, #12372a10 85%);
+  pointer-events: none;
+}
+.landscape-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+.landscape-photo figcaption {
+  position: absolute; z-index: 1; inset-inline-end: .85rem; bottom: .75rem;
+  max-width: calc(100% - 1.7rem); padding: .25rem .5rem;
+  border-radius: .35rem; color: #fff; background: #092a24e8; font-size: .77rem;
+}
+.landscape-photo figcaption a { color: inherit; text-underline-offset: 2px; }
+[data-current-page=sadahalli] .page-heading-copy { max-width: min(31rem, 72%); }
+[data-current-page=sadahalli] .page-heading h1 {
+  font: 500 clamp(2.65rem, 5.3vw, 5rem)/1.02 Georgia, serif; letter-spacing: -.055em;
+}
+[data-current-page=sadahalli] .page-heading p { color: #f2f6e9; max-width: 35ch; }
+[data-current-page=sadahalli] #hero-feedback {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: 1rem;
+  padding: .55rem .95rem; border: 1px solid #dcebd3; border-radius: .55rem; background: #eff6dc; color: #163c30; font-weight: 700;
+}
+.page-heading :focus-visible { outline: 3px solid #facf67; }
+.village-context.card { border: 1px solid #cfded4; color: var(--ink); background: #f5f8f2; padding: 1rem clamp(1rem,2.5vw,1.7rem); }
+.village-context h2 { color: #184335; font-size: clamp(1.35rem,2.6vw,2rem); }
+.village-context .atlas-region, .village-context p { color: #456355; }
+#village-locator { background-image: radial-gradient(circle, #277e662e 1px, transparent 1.5px); }
+#village-locator circle { fill:#286a52; stroke:#5ca68c; }
+#village-locator .selected { fill:#854c0c; stroke:#e8ab53; }
+#village-locator polyline { stroke:#548a65; }
+#village-locator polygon { fill:#73aeab; stroke:#408281; }
+@media(max-width:600px) {
+  [data-current-page=sadahalli] .page-heading-copy { max-width: 100%; }
+  .landscape-photo::after { background: linear-gradient(90deg,#0a2d26eb,#0a2d26bb 56%,#0a2d2652); }
+}

@@ -1,0 +1,74 @@
+:root{--bg:#f7f7ef;--forest:#13382f}
+#main[data-current-page=sadahalli] .page-heading{min-height:clamp(19rem,32vw,31rem);background-color:#14372f}
+#main[data-current-page=sadahalli] .page-heading-copy{max-width:min(100%,42rem)}
+#main[data-current-page=sadahalli] .page-heading h1{max-width:11ch;font-size:clamp(3.4rem,6.7vw,7rem)}
+.hero-actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-top:1rem}
+.hero-actions button,#terrain-open,#terrain-dialog button{min-height:44px;padding:.55rem 1rem;border:1px solid #bbcfbc;border-radius:9px;font-weight:700}
+#main .hero-actions #hero-feedback{margin:0;background:#173c33d9;color:white}
+#browse-villages{background:#e2eeae;color:#193c32}
+.home-heading,.inventory-totals,.village-cards{display:flex;gap:.7rem;flex-wrap:wrap}
+.home-heading{justify-content:space-between;align-items:baseline;margin:1.3rem 0 .7rem}
+.home-heading p,.village-cards small{color:#466255}
+.inventory-totals{border-block:1px solid #cedace;padding:1rem 0;justify-content:space-around}
+.inventory-totals div,.village-cards a{display:grid;gap:.15rem}
+.inventory-totals strong{font:500 clamp(1.7rem,3vw,2.5rem)/1 Georgia,serif;color:#285746}
+.inventory-totals span{font-size:.86rem}
+.village-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr))}
+.village-cards a{padding:.85rem 1rem;color:#193f32;text-decoration:none;border:1px solid #c9d8c7;border-radius:.75rem;background:linear-gradient(125deg,#fff,#edf2e4);transition:transform .18s}
+.village-cards a:hover,.village-cards a:focus-visible{transform:translateY(-2px);border-color:#719b7b}
+#geo-fab{position:fixed;bottom:max(1rem,env(safe-area-inset-bottom));right:1rem;z-index:8;display:flex;align-items:center;gap:.45rem;padding:.76rem 1.1rem;border-radius:2rem;background:#174838;color:#fff;border:1px solid #d6e5c9;box-shadow:0 4px 18px #183a2b47;font-weight:700}
+.atlas-panel{padding:1rem 1.25rem}.atlas-panel summary{font-size:1.12rem;font-weight:700;cursor:pointer}.atlas-panel p,.atlas-panel label{display:block;margin:.6rem 0;color:#496052}.atlas-panel select{max-width:100%;min-height:44px}
+#coverage-chart{display:grid;gap:.45rem}.chart-row{display:grid;grid-template-columns:1fr auto;gap:.15rem;text-align:left;border:1px solid #d5dfcf;border-radius:.45rem;background:#fff;padding:.55rem}.chart-row i{grid-column:1/-1;height:5px;background:#467c62}.chart-row i+i{background:#ae762d}
+#pulse-events{list-style:none;padding:0}#pulse-events li{display:grid;border-left:3px solid #729b75;padding:.35rem .9rem;margin:.4rem 0}#pulse-events time{font-size:.8rem;color:#4b6455}#passport-history a{display:block}
+#terrain-dialog{width:min(92vw,65rem);max-height:95dvh;overflow:auto;margin:auto;border:0;border-radius:1rem;padding:1rem;color:#13382f}#terrain-dialog form{float:right}#terrain-dialog::backdrop{background:#081c18b0}
+@media(prefers-reduced-motion:no-preference){.inventory-totals strong,.village-cards a,.pilot-popup-overlay:not([hidden]){animation:atlas-rise .4s both}@keyframes atlas-rise{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}@supports(animation-timeline:scroll()){.landscape-photo img{animation:cover-shift linear both;animation-timeline:scroll();animation-range:0 450px}@keyframes cover-shift{to{object-position:50% 70%}}}}
+@media(max-width:650px){.inventory-totals{justify-content:space-between}.inventory-totals div{max-width:31%}.village-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.village-cards a{padding:.7rem;font-size:.91rem;overflow-wrap:anywhere}#main[data-current-page=sadahalli] .page-heading{padding-bottom:4.2rem}.atlas-panel{padding:.9rem}}
+#terrain-host iframe{width:100%;height:min(73dvh,720px);border:0}#terrain-dialog h2{padding:.5rem}
+@media(min-width:701px){.atlas-viewport{position:relative}.atlas-viewport:not(:fullscreen) .map-category-chips{position:absolute;z-index:5;top:6.1rem;left:.7rem;max-width:calc(100% - 6rem);background:#f5f8f0ed;border-radius:1rem;padding:.35rem;box-shadow:0 2px 12px #133d2c33}}
+@media(max-width:700px){.pilot-popup-overlay{left:0;right:0;bottom:0;width:100%;max-width:none;border-radius:1rem 1rem 0 0;max-height:55%;overflow:auto}}
+.atlas-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.7rem;margin:1rem 0}
+.atlas-features button{display:grid;grid-template-columns:2.6rem 1fr;gap:.25rem .65rem;text-align:left;padding:1rem 1.2rem;border:1px solid #c9d7c7;border-radius:.8rem;background:radial-gradient(ellipse at 110% 105%,transparent 22%,#b0c2a536 22.5%,transparent 23%,transparent 28%,#b0c2a536 29%,transparent 30%),#e9efdf;color:#244436}
+.atlas-features button>span{grid-row:span 2;align-self:center;display:grid;place-items:center;background:#fff9;border:1px solid #cbd8c3;border-radius:.7rem;aspect-ratio:1}
+.atlas-features small{font-size:.88rem}.passport-thumb{width:6rem;height:4rem;object-fit:cover;vertical-align:middle;margin:.35rem .65rem .35rem 0;border-radius:.35rem}
+@media(prefers-reduced-motion:no-preference){.village-location-pin.is-current::after{content:"";position:absolute;inset:-3px;border:2px solid currentColor;border-radius:inherit;pointer-events:none;animation:village-ring .8s both}@keyframes village-ring{to{transform:scale(1.65);opacity:0}}}
+
+#village-insights-panel { display: grid; gap: .85rem; }
+#village-insights-panel[hidden] { display: none; }
+#village-data-quality { padding: .75rem; border-left: 3px solid #518574; background: #edf5ee; }
+.map-sheet-handle { display: none; }
+.pilot-popup-overlay .map-report-link { font-weight: 700; }
+
+@media (min-width: 900px) {
+  #pilot-map-stage.asset-docked { --asset-panel-width: clamp(15rem, 30%, 21rem); }
+  #pilot-map-stage.asset-docked #sadahalli-map { width: calc(100% - var(--asset-panel-width)); }
+  #pilot-map-stage.asset-docked :is(.pilot-map-hud,.atlas-north) { right: var(--asset-panel-width); }
+  #pilot-map-stage.asset-docked .atlas-north { margin-right: .75rem; }
+  #pilot-map-stage.asset-docked #pilot-popup {
+    left: auto; right: 0; top: 0; bottom: 0; width: var(--asset-panel-width);
+    min-width: 0; max-width: none; border-radius: 0; overflow: auto;
+    border-left: 1px solid #d5e4db; box-shadow: none; padding-top: 2.3rem;
+  }
+}
+
+@media (max-width: 899px) {
+  #pilot-map-stage.asset-docked #pilot-popup {
+    left: 0; right: 0; bottom: 0; width: 100%; max-width: none; min-width: 0;
+    max-height: 49%; border-radius: 1rem 1rem 0 0; overflow: auto; padding-top: 2.5rem;
+  }
+  #pilot-map-stage.asset-docked #pilot-popup.is-expanded { max-height: 85%; }
+  #pilot-popup .map-sheet-handle {
+    display: block; left: 25%; right: 25%; top: 0; height: 2rem; touch-action: none;
+  }
+  .map-sheet-handle::after {
+    content: ""; display: block; margin: auto; width: 2.6rem; height: .3rem;
+    border-radius: 1rem; background: #64867a;
+  }
+}
+
+.village-search-group { display: grid; gap: .35rem; max-width: 23rem; margin-bottom: .7rem; }
+.village-search-group input {
+  min-height: 44px; width: 100%; padding: .55rem .7rem; border: 1px solid #99b3a6;
+  background: #fff; border-radius: .5rem; font: inherit; color: inherit;
+}
+.village-search-group p:empty { display: none; }
+#village-cards a[hidden] { display: none; }

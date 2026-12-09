@@ -1,0 +1,22 @@
+.ask-page{min-width:0;min-height:90dvh;color:#173e32;background:radial-gradient(ellipse at 80% 12%,#e6eee1,transparent 55%),#faf9f3;font-family:Inter,system-ui,sans-serif}
+.ask-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d5ded3;padding:1rem clamp(1rem,4vw,4rem)}
+.ask-page select,.ask-page button,.ask-page textarea{font:inherit}
+.ask-page select,#starters button,.ask-actions button{color:#21493d;background:white;border:1px solid #bccabd;border-radius:.8rem;padding:.65rem .85rem;min-height:44px}
+.ask-thread{width:min(100%,52rem);box-sizing:border-box;margin:0 auto;padding:clamp(2rem,8vh,6rem) clamp(1rem,4vw,3rem) 4rem}
+.ask-mark{display:grid;place-items:center;width:3rem;height:3rem;border-radius:1rem;background:#245543;color:#f8f4d7;font-size:1.85rem}
+#welcome h1{font:500 clamp(2.3rem,5vw,4.4rem)/1.04 Georgia,serif;letter-spacing:-.045em;max-width:14em;margin:1.3rem 0}
+#starters,.ask-actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}#starters{margin:1.5rem 0}#starters button:hover{background:#e8efe4}
+#conversation{display:grid;gap:1rem}#conversation p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:0;padding:.85rem 1rem;border-radius:1rem;background:#fff;border:1px solid #d8e0d7}
+#conversation .user{justify-self:end;background:#e0ebdf;max-width:90%}
+#chat{margin-top:1.5rem}#prompt{display:block;font-weight:600;margin-bottom:.5rem}
+.composer{display:flex;align-items:flex-end;gap:.5rem;background:white;border:1px solid #a7baaa;padding:.65rem;border-radius:1.1rem;box-shadow:0 .3rem 1.4rem #2149360c}
+.composer:focus-within{outline:2px solid #386c52}.composer textarea{min-width:0;flex:1;border:0;padding:.4rem;resize:vertical;background:transparent;line-height:1.5}
+#send{min-height:44px;background:#20513c;color:white;border:none;border-radius:.7rem;padding:.65rem 1rem}
+#chat small{display:block;margin:.5rem .15rem;color:#496058}
+#follow-up{margin-top:1.4rem;border-top:1px solid #cad4c9;padding-top:1rem}#follow-up summary{cursor:pointer;font-weight:600}#village-label{display:block;margin-top:1rem}.ask-actions{margin-top:1rem}
+@media(max-width:600px){.ask-thread{padding-top:2rem}.ask-head{padding:.65rem 1rem}#starters{gap:.4rem}#starters button{font-size:.9rem}.composer{align-items:center}}
+.guide-profile,.turn{display:flex;align-items:flex-start;gap:.8rem}.guide-profile{align-items:center}.guide-profile small{display:block;font-size:.86rem;color:#506458}.sakhi-face{width:2.8rem;height:2.8rem;flex:none;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #b4c6b4}
+#conversation{gap:1.5rem}#conversation .turn{min-width:0}#conversation .turn>div{min-width:0}#conversation .turn strong{display:block;font-size:.875rem;color:#476453;margin:0 0 .3rem}
+#conversation .assistant p{padding:0;background:transparent;border:none}#conversation .user{border-radius:1rem 1rem .25rem 1rem;padding:.7rem 1rem;background:#e1ecdf}#conversation .user p{background:transparent;border:none;padding:0}
+.composer textarea:focus-visible{outline:0;box-shadow:none}.ask-page #chat textarea{border:0;background:transparent}
+@media(max-width:600px){.turn{gap:.55rem}.turn .sakhi-face{width:2.15rem;height:2.15rem}}

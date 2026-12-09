@@ -1,0 +1,125 @@
+#sadahalli-map { overflow: hidden; cursor: grab; touch-action: none; background: #cbded5; outline-offset: -3px; }
+#sadahalli-map:active { cursor: grabbing; }
+.pilot-tile-world { position: absolute; transform-origin: 50% 50%; will-change: transform; pointer-events: none; }
+.pilot-map-tile { position: absolute; width: 256px; height: 256px; max-width: none; user-select: none; pointer-events: none; }
+.pilot-school-footprint { position: absolute; top: 0; left: 0; z-index: 2; overflow: visible; pointer-events: none; }
+.pilot-school-footprint polygon { fill: rgba(50, 108, 189, .24); stroke: #316ab6; stroke-width: 3; stroke-dasharray: 7 5; }
+.pilot-tile-world > .sadahalli-marker { position: absolute; transform: translate(-50%, -100%) rotate(-45deg); pointer-events: auto; z-index: 3; }
+.pilot-popup-overlay { position: absolute; bottom: 30px; left: 18px; min-width: 220px; max-width: calc(100% - 36px); display: flex; flex-direction: column; gap: 7px; padding: 18px 45px 18px 18px; background: #fff; color: #174335; box-shadow: 0 10px 34px #113d3355; border-radius: 14px; z-index: 8; font-size: 13px; }
+.pilot-popup-overlay[hidden] { display: none; }
+.pilot-popup-overlay strong { font-size: 17px; }
+.pilot-popup-overlay span { color: #637669; }
+.pilot-popup-overlay a { color: #147c5c; text-decoration: underline; }
+.pilot-popup-overlay button { position: absolute; right: 10px; top: 7px; border: 0; background: transparent; font-size: 24px; cursor: pointer; color: #436858; }
+.pilot-popup-overlay .pilot-popup-passport { position: static; width: fit-content; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 750; color: #fff; background: #176c53; }
+.pilot-popup-overlay .pilot-popup-passport:hover { background: #0f513e; }
+.pilot-inventory-count { padding: 7px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; white-space: nowrap; color: #166247; background: #e7f5ee; }
+.pilot-record-list { display: flex; flex-direction: column; }
+.pilot-record-button { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; width: 100%; padding: 15px 43px 15px 22px; text-align: left; border: 0; border-top: 1px solid #e4ede7; background: #fff; color: #233c30; cursor: pointer; }
+.pilot-record-button:hover { background: #f3f9f5; }
+.pilot-record-button.is-selected { background: #eaf6ee; box-shadow: inset 4px 0 #168161; }
+.pilot-record-button:focus-visible { outline: 3px solid #3b9477; outline-offset: -4px; }
+.pilot-record-button strong { font-size: 16px; font-weight: 800; }
+.pilot-record-desc { font-size: 12px; line-height: 1.35; color: #65766b; }
+.pilot-record-arrow { position: absolute; right: 20px; top: 33px; color: #237a5c; font-size: 18px; }
+.pilot-record-arrow::after { display: block; width: 8px; height: 8px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); content: ""; }
+.pilot-inventory-note { border-top: 1px solid #e4ede7; padding: 12px 22px 18px; margin: 0; font-size: 12px; line-height: 1.5; color: #65766b; }
+.pilot-passport { margin-top: 18px; overflow: hidden; scroll-margin-top: 28px; }
+.pilot-passport-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 26px 22px; background: linear-gradient(110deg, #f1f8f3 5%, #fcfdf9 100%); border-bottom: 1px solid #dceae1; }
+.pilot-eyebrow { color: #14785b; font-size: 11px; letter-spacing: .12em; font-weight: 850; }
+.pilot-passport-top h2 { margin: 7px 0 5px; color: #173d2e; font-size: 24px; }
+.pilot-passport-top p { margin: 0; font-size: 13px; color: #607367; }
+.pilot-verify-badge { flex: none; padding: 8px 11px; background: #fff3d7; color: #805307; border: 1px solid #f1d38c; border-radius: 99px; font-size: 12px; font-weight: 800; }
+.pilot-passport-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; padding: 25px 26px; }
+.pilot-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 12px; }
+.pilot-fact { padding: 13px 14px; border: 1px solid #e2eae4; background: #fbfcfa; border-radius: 10px; min-width: 0; }
+.pilot-fact span { display: block; color: #6d7c72; text-transform: uppercase; font-size: 10px; font-weight: 750; letter-spacing: .075em; margin-bottom: 7px; }
+.pilot-fact strong { display: block; color: #244839; font-size: 13px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.pilot-passport-review { padding: 17px 20px; border: 1px solid #e3ede4; border-radius: 12px; background: #f7faf6; }
+.pilot-passport-review h3 { font-size: 17px; margin: 0 0 13px; color: #193d31; }
+.pilot-evidence-group { margin-bottom: 15px; }
+.pilot-evidence-group h4 { margin: 0 0 7px; font-size: 12px; color: #176947; text-transform: uppercase; letter-spacing: .04em; }
+.pilot-evidence-group.is-missing h4 { color: #986314; }
+.pilot-evidence-group ul { margin: 0; padding-left: 18px; }
+.pilot-evidence-group li { font-size: 12px; color: #52675a; line-height: 1.6; margin: 4px 0; }
+.pilot-passport-actions { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 9px; }
+.pilot-passport-actions button,.pilot-passport-actions a { font: inherit; font-size: 12px; font-weight: 750; padding: 10px 12px; border-radius: 8px; cursor: pointer; }
+.pilot-passport-actions button { border: 1px solid #145f48; background: #176c53; color: #fff; }
+.pilot-passport-actions button:hover { background: #11543e; }
+.pilot-passport-actions a { border: 1px solid #bfdbcb; background: #fff; color: #176c53; text-decoration: none; }
+.pilot-passport-actions a:hover { background: #edf8f0; }
+.pilot-passport-footnote { padding: 12px 26px 18px; margin: 0; border-top: 1px solid #e1ebe4; font-size: 12px; line-height: 1.6; color: #657569; }
+.pilot-governance,.pilot-validation { margin-top: 18px; overflow: hidden; }
+.pilot-governance .card-header,.pilot-validation .card-header { gap: 18px; align-items: center; }
+.pilot-governance .card-header h2,.pilot-validation .card-header h2 { margin: 5px 0; }
+.pilot-register-badge { flex: none; color: #805900; background: #fff3d3; border: 1px solid #e9d79e; border-radius: 99px; padding: 7px 11px; font-size: 12px; font-weight: 750; }
+.pilot-admin-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 21px 24px; }
+.pilot-admin-field { min-width: 0; padding: 18px; background: #f3f8f4; border: 1px solid #dfe9e0; border-radius: 11px; }
+.pilot-admin-label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: #65806c; margin-bottom: 10px; }
+.pilot-admin-field strong { display: block; font-size: 18px; font-weight: 800; color: #183f31; line-height: 1.3; overflow-wrap: anywhere; }
+.pilot-admin-field small { display: block; margin-top: 8px; color: #63776b; font-size: 12px; line-height: 1.45; }
+.pilot-source-head { padding: 0 24px 12px; }
+.pilot-source-head h3 { margin: 0 0 4px; font-size: 17px; color: #1c4433; }
+.pilot-source-head p { margin: 0; font-size: 13px; color: #62766a; }
+.pilot-source-register { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 24px 20px; }
+.pilot-source-entry { padding: 17px 18px; background: #fff; border: 1px solid #dee8df; border-radius: 11px; min-width: 0; }
+.pilot-source-entry-heading { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+.pilot-source-entry h4 { margin: 0; font-size: 15px; color: #204a37; line-height: 1.4; }
+.pilot-source-status { flex: none; padding: 4px 7px; border-radius: 6px; color: #156248; background: #e2f2e8; font-weight: 750; font-size: 10px; }
+.pilot-source-status.is-pending { color: #876014; background: #fff0d1; }
+.pilot-source-entry p { margin: 8px 0; color: #4d6557; font-size: 13px; line-height: 1.5; }
+.pilot-source-entry .pilot-source-publisher { color: #75867b; font-size: 12px; }
+.pilot-source-entry .pilot-source-limit { color: #8c6741; }
+.pilot-source-entry a { display: inline-block; margin-top: 4px; color: #176f50; font-size: 13px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.pilot-source-caveat { margin: 0; padding: 14px 24px 20px; border-top: 1px solid #e5ece6; color: #5e7266; font-size: 13px; line-height: 1.6; }
+.pilot-validation-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding: 16px 24px; background: #f8fbf8; border-bottom: 1px solid #e1ebe5; }
+.pilot-validation-toolbar label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 800; color: #526c59; }
+.pilot-validation-toolbar input,.pilot-validation-toolbar select { min-height: 40px; border: 1px solid #cddfd2; border-radius: 8px; padding: 8px 11px; background: #fff; color: #254b37; font: inherit; font-weight: 500; font-size: 14px; }
+.pilot-validation-toolbar input { min-width: 235px; }
+.pilot-validation-toolbar button { padding: 10px 14px; border: 1px solid #176a50; border-radius: 8px; background: #176a50; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
+.pilot-validation-toolbar button:disabled { opacity: .45; cursor: wait; }
+.pilot-validation-toolbar button:not(:disabled):hover { background: #11533d; }
+.pilot-validation-table-wrap { max-width: 100%; overflow-x: auto; }
+.pilot-task-table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 810px; font-size: 13px; color: #3e5647; }
+.pilot-task-table th { padding: 12px 14px; text-align: left; border-bottom: 1px solid #dfe8e0; background: #f5f8f3; color: #57705d; font-size: 11px; font-weight: 850; text-transform: uppercase; letter-spacing: .05em; }
+.pilot-task-table th:nth-child(1) { width: 12%; }
+.pilot-task-table th:nth-child(2) { width: 21%; }
+.pilot-task-table th:nth-child(3) { width: 34%; }
+.pilot-task-table th:nth-child(4) { width: 15%; }
+.pilot-task-table th:nth-child(5) { width: 18%; }
+.pilot-task-table td { padding: 15px 14px; vertical-align: top; border-bottom: 1px solid #e5ede7; line-height: 1.55; overflow-wrap: anywhere; }
+.pilot-task-table tr:last-child td { border-bottom: 0; }
+.pilot-task-table tr:hover td { background: #f9fcf9; }
+.pilot-task-id { white-space: nowrap; color: #52735d; font-weight: 850; }
+.pilot-task-category { display: block; margin: 5px 0; color: #6a8072; font-size: 11px; font-weight: 600; }
+.pilot-task-priority { display: block; padding: 3px 7px; width: fit-content; border-radius: 5px; color: #536c7a; background: #edf2f7; font-size: 10px; white-space: nowrap; font-weight: 750; }
+.pilot-task-priority.high { color: #865e19; background: #fdf0d2; }
+.pilot-task-name { color: #173e2d; font-weight: 750; min-width: 145px; }
+.pilot-task-requirement { min-width: 250px; }
+.pilot-task-status { color: #78580d; font-size: 12px; font-weight: 750; }
+.pilot-task-table a { color: #156f50; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.pilot-validation-footer { display: flex; gap: 14px; justify-content: space-between; padding: 13px 24px 19px; font-size: 12px; color: #718075; border-top: 1px solid #e3ece5; }
+.pilot-validation-footer a { color: #176a50; text-decoration: underline; }
+.pilot-validation-empty { padding: 22px; color: #6b7c70; font-size: 14px; }
+.pilot-validation-table-wrap .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media(max-width:1060px) { .pilot-admin-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:900px) { .pilot-passport-layout { grid-template-columns: 1fr; gap: 16px; } }
+@media(max-width:680px) { .pilot-source-register { grid-template-columns: 1fr; padding: 0 18px 16px; }.pilot-admin-grid { padding: 18px; }.pilot-source-head { padding-inline: 18px; }.pilot-validation-toolbar { padding: 14px 18px; }.pilot-validation-footer { flex-direction: column; padding: 14px 18px; }.pilot-governance .card-header,.pilot-validation .card-header { flex-direction: column; align-items: flex-start; }.pilot-register-badge { align-self: flex-start; } }
+@media(max-width:460px) { .pilot-admin-grid { grid-template-columns: 1fr; }.pilot-validation-toolbar label,.pilot-validation-toolbar input,.pilot-validation-toolbar select,.pilot-validation-toolbar button { width: 100%; min-width: 0; } }
+@media(max-width:520px) { .pilot-passport-top { flex-direction: column; align-items: flex-start; padding: 20px; }.pilot-passport-layout { padding: 18px; }.pilot-facts { grid-template-columns: 1fr; }.pilot-passport-footnote { padding: 14px 18px; }.pilot-inventory-count { display: none; } }
+.pilot-aerial-concept { position: absolute; inset: 0; background: #173a2c; overflow: hidden; }
+.pilot-aerial-concept[hidden], #sadahalli-map[hidden], #pilot-map-stage .pilot-map-hud[hidden] { display: none; }
+.pilot-aerial-concept img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+.pilot-aerial-concept { cursor: grab; touch-action: none; }
+.pilot-aerial-concept:active { cursor: grabbing; }
+.pilot-aerial-concept img { transform-origin: center center; will-change: transform; pointer-events: none; user-select: none; }
+.pilot-aerial-controls { position: absolute; z-index: 12; top: 14px; right: 14px; display: flex; align-items: center; gap: 5px; padding: 5px; border-radius: 12px; background: rgba(9, 38, 27, .91); box-shadow: 0 5px 24px #0006; color: white; cursor: default; }
+.pilot-aerial-controls button { width: 35px; height: 35px; border: 1px solid #ffffff52; border-radius: 8px; background: #ffffff18; color: white; font-size: 22px; font-weight: 600; cursor: pointer; }
+.pilot-aerial-controls button:hover { background: #ffffff38; }
+.pilot-aerial-controls button:disabled { opacity: .45; cursor: not-allowed; }
+.pilot-aerial-controls span { min-width: 52px; text-align: center; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pilot-aerial-caption { position: absolute; right: 14px; bottom: 14px; padding: 8px 12px; border-radius: 9px; background: rgba(9, 38, 27, .86); color: #fff; font-size: 12px; font-weight: 600; }
+@media (min-width: 901px) {
+  #view-sadahalli:has(#pilot-map-stage[data-view="aerial"]) .pilot-grid { grid-template-columns: minmax(0, 1fr); }
+  #view-sadahalli #pilot-map-stage[data-view="aerial"] { height: auto; aspect-ratio: 16 / 9; }
+}
